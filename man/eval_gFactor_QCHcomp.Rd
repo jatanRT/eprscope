@@ -41,6 +41,7 @@ eval_gFactor_QCHcomp(gauss.file)
 }
 \seealso{
 Other Evaluations and Quantum Chemistry:
+\code{\link[=eval_Boltzm_popul]{eval_Boltzm_popul()}},
 \code{\link[=rearrange_aAiso_QCHcomp]{rearrange_aAiso_QCHcomp()}},
 \code{\link[=rearrange_aAiso_QCHorgau]{rearrange_aAiso_QCHorgau()}}
 }
