@@ -71,6 +71,7 @@ within the structure/symmetry constructed directly from *Gaussian* or
 ## See also
 
 Other Evaluations and Quantum Chemistry:
+[`eval_Boltzm_popul()`](https://jatanrt.github.io/eprscope/reference/eval_Boltzm_popul.md),
 [`eval_gFactor_QCHcomp()`](https://jatanrt.github.io/eprscope/reference/eval_gFactor_QCHcomp.md),
 [`rearrange_aAiso_QCHcomp()`](https://jatanrt.github.io/eprscope/reference/rearrange_aAiso_QCHcomp.md)
 

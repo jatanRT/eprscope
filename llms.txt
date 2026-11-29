@@ -652,6 +652,9 @@ triarylamines.
 
 ## Evaluations and Quantum Chemistry
 
+- [`eval_Boltzm_popul()`](https://jatanrt.github.io/eprscope/reference/eval_Boltzm_popul.md)
+  : Population of Conformers/Molecules based on the Boltzmann Energy
+  Distribution
 - [`eval_gFactor_QCHcomp()`](https://jatanrt.github.io/eprscope/reference/eval_gFactor_QCHcomp.md)
   : Calculation of \\g\\-factor from the Quantum Chemical Computational
   Output

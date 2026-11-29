@@ -42,6 +42,7 @@ numeric vector with the principal \\g\\-components if `mean = FALSE`.
 ## See also
 
 Other Evaluations and Quantum Chemistry:
+[`eval_Boltzm_popul()`](https://jatanrt.github.io/eprscope/reference/eval_Boltzm_popul.md),
 [`rearrange_aAiso_QCHcomp()`](https://jatanrt.github.io/eprscope/reference/rearrange_aAiso_QCHcomp.md),
 [`rearrange_aAiso_QCHorgau()`](https://jatanrt.github.io/eprscope/reference/rearrange_aAiso_QCHorgau.md)
 

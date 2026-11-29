@@ -73,6 +73,7 @@ coupling constant in `MHz` and finally hyperfine splitting constant in
 ## See also
 
 Other Evaluations and Quantum Chemistry:
+[`eval_Boltzm_popul()`](https://jatanrt.github.io/eprscope/reference/eval_Boltzm_popul.md),
 [`eval_gFactor_QCHcomp()`](https://jatanrt.github.io/eprscope/reference/eval_gFactor_QCHcomp.md),
 [`rearrange_aAiso_QCHorgau()`](https://jatanrt.github.io/eprscope/reference/rearrange_aAiso_QCHorgau.md)
 
