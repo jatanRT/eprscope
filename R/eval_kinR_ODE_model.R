@@ -953,8 +953,7 @@ eval_kinR_ODE_model <- function(model.react = "(r=1)R --> [k1] B", ## e.g. r = 1
     #
     ## redefinition of `fit.weights`
     fit.weights <-
-      fit.weights %>%
-        `if`(is.null(fit.weights),rep(1,times = nrow(data.qt.expr)), .)
+      if (is.null(fit.weights)) rep(1,times = nrow(data.qt.expr)) else fit.weights
     #
     ## conditions for `fit.weights`
     if (any(fit.weights <= 0)) {

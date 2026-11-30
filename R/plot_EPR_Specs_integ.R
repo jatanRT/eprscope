@@ -141,9 +141,9 @@ data.y.region <- c(
     max(data.spectra.integ[[max.integ]]) / 10
 )
 ## B & y range condition
-Blim <- Blim %>% `if`(is.null(Blim), data.B.region, .)
+Blim <- if (is.null(Blim)) data.B.region else Blim
 #
-ylim <- ylim %>% `if`(is.null(ylim), data.y.region, .)
+ylim <- if (is.null(ylim)) data.y.region else ylim
 #
 ## converting the wide table into longer one
 data.spectra.integ.new <- data.spectra.integ %>%

@@ -191,8 +191,7 @@ eval_sim_EPR_isoFitb <- function(data.spectr.expr,
   }
   #
   ## redefinition of the `optim.method` by the default `neldermead`
-  optim.method <- optim.method %>%
-    `if`(length(optim.method) > 1, "neldermead", .)
+  optim.method <- if (length(optim.method) > 1) "neldermead" else optim.method
   #
   ## if `baseline.correct` defined by letter case - upper
   ## convert it automatically into lower
@@ -396,7 +395,7 @@ eval_sim_EPR_isoFitb <- function(data.spectr.expr,
     #
     method <- tolower(method)
     ## redefinition
-    method <- method %>% `if`(length(method) > 1,"pearson", .)
+    method <- if (length(method) > 1) "pearson" else method
     #
     return(
       sim.fit.test.loop[[length(sim.fit.test.loop)]]$cor.df(method = method)

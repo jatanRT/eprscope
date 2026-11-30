@@ -290,9 +290,9 @@ eval_sim_EPR_isoFit_space <- function(data.spectr.expr,
   #
   ## check `processing` (user can make mistakes:-)
   if (grepl("par",processing)) {
-    processing <- processing %>% `if`(processing != "parallel","parallel", .)
+    processing <- if (processing != "parallel") "parallel" else processing
   } else if (grepl("seq",processing)) {
-    processing <- processing %>% `if`(processing != "sequential","sequential", .)
+    processing <- if (processing != "sequential") "sequential" else processing
   }
   #
   ## condition to switch among three values
@@ -410,19 +410,19 @@ eval_sim_EPR_isoFit_space <- function(data.spectr.expr,
   ## (taking into account, users can make mistakes :-))
   if (exists("msg.optim.progress")) {
     msg.optim.progress <-
-      msg.optim.progress %>% `if`(isTRUE(msg.optim.progress), FALSE, .)
+      if (isTRUE(msg.optim.progress)) FALSE else msg.optim.progress
   } else {
     msg.optim.progress <- FALSE
   }
   if (exists("output.list.forFitSp")) {
     output.list.forFitSp <-
-      output.list.forFitSp %>% `if`(isFALSE(output.list.forFitSp), TRUE, .)
+      if (isFALSE(output.list.forFitSp)) TRUE else output.list.forFitSp
   } else {
     output.list.forFitSp <- TRUE
   }
   if (exists("eval.optim.progress")) {
     eval.optim.progress <-
-      eval.optim.progress %>% `if`(isTRUE(eval.optim.progress), FALSE, .)
+      if (isTRUE(eval.optim.progress)) FALSE else eval.optim.progress
   } else {
     eval.optim.progress <- FALSE
   }

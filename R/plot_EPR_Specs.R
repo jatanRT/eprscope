@@ -301,12 +301,12 @@ plot_EPR_Specs <- function(data.spectra,
   ## Define limits if `xlim = NULL` take the entire data region
   ## otherwise use predefined vector
   data.x.region <- c(min(data.spectra[[x]]),max(data.spectra[[x]]))
-  xlim <- xlim %>% `if`(is.null(xlim),data.x.region, .)
+  xlim <- if (is.null(xlim)) data.x.region else xlim
   ## Define limits for `y` (similarly like in case of `x` above)
   ## 10% of the `max` below the `min` and 10% above the `max`
   data.y.region <- c(min(data.spectra[[Intensity]]),max(data.spectra[[Intensity]]))
   data.y.region.2 <- c(data.y.region[1]  - (data.y.region[2] * 0.1),data.y.region[2] * 1.1)
-  Ilim <- Ilim %>% `if`(is.null(Ilim),data.y.region.2, .)
+  Ilim <- if (is.null(Ilim)) data.y.region.2 else Ilim
   #
   ## EPR spectrum borders for the visualization (see 'coord_cartesian')
   x.start <- xlim[1]
@@ -690,8 +690,8 @@ plot_EPR_Specs <- function(data.spectra,
   #
   ## conditions for legend
   ## Legend title and text definition + g_Value condition
-  legend.title.size.def <- legend.title.size %>% `if`(is.null(legend.title.size),13, .)
-  legend.text.size.def <- legend.text.size %>% `if`(is.null(legend.text.size),11, .)
+  legend.title.size.def <- if (is.null(legend.title.size)) 13 else legend.title.size
+  legend.text.size.def <- if (is.null(legend.text.size)) 11 else legend.text.size
   if (!is.null(legend.title)){
     if (isTRUE(g.factor.cond)) {
       p.fin <- p +

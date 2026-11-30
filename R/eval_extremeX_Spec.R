@@ -77,7 +77,7 @@ eval_extremeX_Spec <- function(data.spectr,
   ## Define limits if `xlim = NULL` take the entire data region
   ## otherwise use predefined vector
   data.x.region <- c(min(data.spectr[[x]]), max(data.spectr[[x]]))
-  xlim <- xlim %>% `if`(is.null(xlim), data.x.region, .)
+  xlim <- if (is.null(xlim)) data.x.region else xlim
   #
   if (extreme == "min" || extreme == "Min" || extreme == "MIN") {
     x.min <- data.spectr %>%

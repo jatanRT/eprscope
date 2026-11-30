@@ -983,10 +983,8 @@ eval_sim_EPR_isoFit <- function(data.spectr.expr,
     lower.limits <- c(lower.limits,A.low.bounds)
     upper.limits <- c(upper.limits,A.up.bounds)
   }
-  optim.params.lower <- optim.params.lower %>%
-    `if`(is.null(optim.params.lower), lower.limits, .)
-  optim.params.upper <- optim.params.upper %>%
-    `if`(is.null(optim.params.upper), upper.limits, .)
+  optim.params.lower <- if (is.null(optim.params.lower)) lower.limits else optim.params.lower
+  optim.params.upper <- if (is.null(optim.params.upper)) upper.limits else optim.params.upper
   #
   # ================== Redefinition of `optim.params.length` ===============
   # ===================== in order to be more flexible =====================
@@ -1044,8 +1042,7 @@ eval_sim_EPR_isoFit <- function(data.spectr.expr,
   ## -------------------------- FITTING WEIGHTS -----------------------------
   # redefinition of `fit.weights`
   fit.weights <-
-    fit.weights %>%
-    `if`(is.null(fit.weights),rep(1,times = nrow(data.spectr.expr)), .)
+    if (is.null(fit.weights)) rep(1,times = nrow(data.spectr.expr)) else fit.weights
   #
   ## conditions for `fit.weights`
   if (any(fit.weights <= 0)) {
@@ -1407,7 +1404,7 @@ eval_sim_EPR_isoFit <- function(data.spectr.expr,
     #
     method <- tolower(method)
     ## redefinition
-    method <- method %>% `if`(length(method) > 1,"pearson", .)
+    method <- if (length(method) > 1) "pearson" else method
     #
     return(stats::cor(df.for.cov.cor,method = method))
   }
@@ -1454,8 +1451,7 @@ eval_sim_EPR_isoFit <- function(data.spectr.expr,
     ##...initial simulation data frame + 1.) extract and create list for DeltaBs
     DeltaB.init <- c()
     DeltaB.init <- Map(function(p,q) {
-      DeltaB.init[[p]] <- optim.params.init[q] %>%
-        `if`(optim.params.init[q] == 0, NULL, .)
+      DeltaB.init[[p]] <- if (optim.params.init[q] == 0) NULL else optim.params.init[q]
     },
     c(1,2),
     c(2,3)
@@ -1523,7 +1519,7 @@ eval_sim_EPR_isoFit <- function(data.spectr.expr,
     max(data.sim.expr.long[[paste0("B_",B.unit)]])
   )
   ## redefinition of the `Blim`
-  Blim <- Blim %>% `if`(is.null(Blim),Blim.long.data, .)
+  Blim <- if (is.null(Blim)) Blim.long.data else Blim
   #
   if (isTRUE(check.fit.plot)){
     ## display both overlay spectra (upper part) and residuals

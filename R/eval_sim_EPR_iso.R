@@ -790,14 +790,13 @@ eval_sim_EPR_iso <- function(g.iso = 2.00232,
   ## condition for intensity character string
   ## expecting user may be wrong:-)
   if (lineSpecs.form == "integrated" || lineSpecs.form == "absorption"){
-    Intensity.sim <- Intensity.sim %>%
-      `if`(Intensity.sim == "dIeprSim_over_dB","Intensity_Sim", .)
+    Intensity.sim <- if (Intensity.sim == "dIeprSim_over_dB") "Intensity_Sim" else Intensity.sim
   }
   #
   if (is.null(nuclear.system)){
     ## Simulated derivative EPR spectrum if `nuclear.system = NULL` (single line, no HF structure)
     ## no natural abundance
-     natur.abund <- natur.abund %>% `if`(isTRUE(natur.abund),FALSE,.)
+     natur.abund <- if (isTRUE(natur.abund)) FALSE else natur.abund
      #
       B.g.sim.df[[Intensity.sim]] <-
         switch(2-line.form.cond,

@@ -351,7 +351,7 @@ eval_integ_EPR_Spec <- function(data.spectr,
   ## Define limits if `Blim = NULL` take the entire data region
   ## otherwise use predefined vector
   data.B.region <- c(min(data.spectr[[B]]), max(data.spectr[[B]]))
-  Blim <- Blim %>% `if`(is.null(Blim), data.B.region, .)
+  Blim <- if (is.null(Blim)) data.B.region else Blim
   #
   ## evaluating primary integral based on `Intensity`
   ## and `B` (`B.unit` has to be in "G") parameter

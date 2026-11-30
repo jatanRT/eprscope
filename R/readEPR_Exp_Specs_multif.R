@@ -303,9 +303,7 @@ readEPR_Exp_Specs_multif <- function(name.pattern,
   ## winepr
   if (origin.cond.all(origin = origin) == 0) {
     ## to define `QValues` run the following
-    qValues.from.files <- qValues %>%
-      `if`(is.null(qValues),
-           rep(1,times = length(names)), .)
+    qValues.from.files <- if (is.null(qValues)) rep(1,times = length(names)) else qValues
     ## to obtain microwave frequencies `MWFQ` (from all `.par` files),
     ## required for g value calculations
     mwfq.string <- "MW"
@@ -328,10 +326,8 @@ readEPR_Exp_Specs_multif <- function(name.pattern,
   }
   #
   ## `norm.list.add` definition
-  norm.list.add <- norm.list.add %>%
-    `if`(is.null(norm.list.add),
-         lapply(rep(1,times = length(names)),
-                function(g) g), .)
+  norm.list.add <- if (is.null(norm.list.add)) lapply(rep(1,times = length(names)),
+                function(g) g) else norm.list.add
   #
   ## =========================== SPECTRAL DATA READING ==========================
   #
@@ -346,10 +342,9 @@ readEPR_Exp_Specs_multif <- function(name.pattern,
   if (exists("x.id")) {
     x.id <- switch(
       3 - origin.cond.all(origin = origin),
-      x.id %>% `if`(x.id != 2, 2, .), ## check xenon
-      x.id %>% `if`(x.id != 1 || x.id != 2,
-                    switch(2 - binary.cond, 2, 1), .), ## magnettech
-      x.id %>% `if`(x.id != 1, 1, .) ## check winepr
+      if (x.id != 2) 2 else x.id, ## check xenon
+      if (x.id != 1 || x.id != 2) switch(2 - binary.cond, 2, 1) else x.id, ## magnettech
+      if (x.id != 1) 1 else x.id ## check winepr
     )
   } else {
     x.id <- switch(
@@ -363,10 +358,9 @@ readEPR_Exp_Specs_multif <- function(name.pattern,
   if (exists("Intensity.id")) {
     Intensity.id <- switch(
       3 - origin.cond.all(origin = origin),
-      Intensity.id %>% `if`(Intensity.id != 3, 3, .), ## check xenon
-      Intensity.id %>% `if`(Intensity.id != 2 || Intensity.id != 3,
-                            switch(2 - binary.cond, 3, 2), .), ## magnettech
-      Intensity.id %>% `if`(Intensity.id != 2, 2, .) ## check winepr
+      if (Intensity.id != 3) 3 else Intensity.id, ## check xenon
+      if (Intensity.id != 2 || Intensity.id != 3) switch(2 - binary.cond, 3, 2) else Intensity.id, ## magnettech
+      if (Intensity.id != 2) 2 else Intensity.id ## check winepr
     )
   } else {
     Intensity.id <- switch(

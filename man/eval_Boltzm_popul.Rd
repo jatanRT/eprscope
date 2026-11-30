@@ -58,7 +58,7 @@ Often, flexible molecules do not exist as a single structure. At a specific temp
   distribution like (including the degeneracies \eqn{g_i}):
   \deqn{a_i = 100\, (g_i\,\exp[-\Delta \varepsilon_i/(C\,T)])\,/\,(\sum_i g_i\,\exp[-\Delta \varepsilon_i/(C\,T)])}
   where \eqn{\Delta \varepsilon_i = \varepsilon_i-\min(\varepsilon)}, the coefficient \eqn{100} converts the fractions
-  into \eqn{\%} and a general constant \eqn{C} depends on the energy unit (see also the corresponding \code{energy.unit}
+  into \eqn{\%} and the general constant \eqn{C} depends on the energy unit (see also the corresponding \code{energy.unit}
   function argument). For molar energies (e.g. \code{"kJ/mol"} or \code{"kcal/mol"}), the \eqn{C} equals to \eqn{R}
   (molar gas constant, optionally multiplied by a specific conversion factor), while for the \code{"Hartree"}
   and \code{"eV"}, the \eqn{C} corresponds to \eqn{k_{\text{B}}} (Boltzmann constant) multiplied

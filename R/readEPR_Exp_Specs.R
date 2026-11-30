@@ -434,8 +434,8 @@ readEPR_Exp_Specs <- function(path_to_file,
   options(digits = 8)
   #
   ## general normalization
-  qValue <- qValue %>% `if`(is.null(qValue), 1, .)
-  norm.vec.add <- norm.vec.add %>% `if`(is.null(norm.vec.add), 1, .)
+  qValue <- if (is.null(qValue)) 1 else qValue
+  norm.vec.add <- if (is.null(norm.vec.add)) 1 else norm.vec.add
   norm.multiply.const <- prod(sapply(norm.vec.add, function(n) 1 / n))
   norm.multiply.qValue <- 1 / qValue
   #
@@ -626,7 +626,7 @@ readEPR_Exp_Specs <- function(path_to_file,
              refer to definition of the `path_to_dsc_par` argument !! ")
       } else {
         path_to_dsc_par <-
-          path_to_dsc_par %>% `if`(is.null(path_to_dsc_par), path.to.dsc, .)
+          if (is.null(path_to_dsc_par)) path.to.dsc else path_to_dsc_par
       }
       #
       ## (time/2nd var. series) experimental series
@@ -688,7 +688,7 @@ readEPR_Exp_Specs <- function(path_to_file,
           #
         } else {
           path_to_ygf <-
-            path_to_ygf %>% `if`(is.null(path_to_ygf), path.to.ygf, .)
+            if (is.null(path_to_ygf)) path.to.ygf else path_to_ygf
           #
           ## load the binary `.YGF` file (the max. length = 1e+4 spectra in the series)
           bin.ygf.file.length <-
@@ -738,11 +738,9 @@ readEPR_Exp_Specs <- function(path_to_file,
       if (isTRUE(var2nd.series.cond)) {
         #
         ## redefinition of `.id`s corresp. to `col.names`
-        x.id <- x.id %>% `if`(x.id != 2, 2, .)
-        Intensity.id <- Intensity.id %>%
-          `if`(Intensity.id != 4, 4, .)
-        var2nd.series.id <- var2nd.series.id %>%
-          `if`(var2nd.series.id != 3 || is.null(var2nd.series.id), 3, .)
+        x.id <- if (x.id != 2) 2 else x.id
+        Intensity.id <- if (Intensity.id != 4) 4 else Intensity.id
+        var2nd.series.id <- if (is.null(var2nd.series.id) || var2nd.series.id != 3) 3 else var2nd.series.id
         #
         ## use the `process.bin.series.fn` function defined above
         spectrum.data.origin <-
@@ -769,11 +767,9 @@ readEPR_Exp_Specs <- function(path_to_file,
       } else {
         #
         ## redefinition of `.id`s corresp. to `col.names`
-        x.id <- x.id %>% `if`(x.id != 2, 2, .)
-        Intensity.id <- Intensity.id %>%
-          `if`(Intensity.id != 3, 3, .)
-        var2nd.series.id <- var2nd.series.id %>%
-          `if`(!is.null(var2nd.series.id), NULL, .)
+        x.id <- if (x.id != 2) 2 else x.id
+        Intensity.id <- if (Intensity.id != 3) 3 else Intensity.id
+        var2nd.series.id <- if (!is.null(var2nd.series.id)) NULL else var2nd.series.id
         #
         ## final step in reading, if no series
         spectrum.data.origin <- data.frame(
@@ -812,7 +808,7 @@ readEPR_Exp_Specs <- function(path_to_file,
              refer to definition of the `path_to_dsc_par` argument !! ")
       } else {
         path_to_dsc_par <-
-          path_to_dsc_par %>% `if`(is.null(path_to_dsc_par), path.to.par, .)
+          if (is.null(path_to_dsc_par)) path.to.par else path_to_dsc_par
       }
       #
       ## 2nd variable (time) experimental series
@@ -879,11 +875,9 @@ readEPR_Exp_Specs <- function(path_to_file,
       if (isTRUE(var2nd.series.cond)) {
         #
         ## redefinition of `.id`s corresp. to `col.names`
-        x.id <- x.id %>% `if`(x.id != 1, 1, .)
-        Intensity.id <- Intensity.id %>%
-          `if`(Intensity.id != 3, 3, .)
-        var2nd.series.id <- var2nd.series.id %>%
-          `if`(var2nd.series.id != 2 || is.null(var2nd.series.id), 2, .)
+        x.id <- if (x.id != 1) 1 else x.id
+        Intensity.id <- if (Intensity.id != 3) 3 else Intensity.id
+        var2nd.series.id <- if (var2nd.series.id != 2 || is.null(var2nd.series.id)) 2 else var2nd.series.id
         #
         ##  Y-unit is unitless because the data
         ## corresp. to the slices/spectra -> `unit.y = ""`
@@ -912,10 +906,9 @@ readEPR_Exp_Specs <- function(path_to_file,
       } else {
         #
         ## ## redefinition of `.id`s corresp. to `col.names`
-        x.id <- x.id %>% `if`(x.id != 1, 1, .)
-        Intensity.id <- Intensity.id %>% `if`(Intensity.id != 2, 2, .)
-        var2nd.series.id <- var2nd.series.id %>%
-          `if`(!is.null(var2nd.series.id), NULL, .)
+        x.id <- if (x.id != 1) 1 else x.id
+        Intensity.id <- if (Intensity.id != 2) 2 else Intensity.id
+        var2nd.series.id <- if (!is.null(var2nd.series.id)) NULL else var2nd.series.id
         #
         ## final step in reading, if no series
         spectrum.data.origin <- data.frame(
@@ -943,13 +936,12 @@ readEPR_Exp_Specs <- function(path_to_file,
         ## parameter definition (automatize value assignments)
         ## ASSUMING USER CAN MAKE MISTAKES :-)
         if (isFALSE(var2nd.series.cond)) {
-          sep <- sep %>% `if`(sep != "auto", "auto", .)
-          header <- header %>% `if`(isTRUE(header), FALSE, .)
-          skip <- skip %>% `if`(skip != 3, 3, .)
-          x.id <- x.id %>% `if`(x.id != 1, 1, .)
-          Intensity.id <- Intensity.id %>% `if`(Intensity.id != 2, 2, .)
-          var2nd.series.id <- var2nd.series.id %>%
-            `if`(!is.null(var2nd.series.id), NULL, .)
+          sep <- if (sep != "auto") "auto" else sep
+          header <- if (isTRUE(header)) FALSE else header
+          skip <- if (skip != 3) 3 else skip
+          x.id <- if (x.id != 1) 1 else x.id
+          Intensity.id <- if (Intensity.id != 2) 2 else Intensity.id
+          var2nd.series.id <- if (!is.null(var2nd.series.id)) NULL else var2nd.series.id
           #
           ## following defined by `...`
           #
@@ -972,14 +964,12 @@ readEPR_Exp_Specs <- function(path_to_file,
                see `Examples` in the documentation !! ")
           }
           #
-          sep <- sep %>% `if`(sep != "auto", "auto", .)
-          header <- header %>% `if`(isTRUE(header), FALSE, .)
-          skip <- skip %>% `if`(skip != 4, 4, .)
-          x.id <- x.id %>% `if`(x.id != 1, 1, .)
-          Intensity.id <- Intensity.id %>%
-            `if`(Intensity.id != 3, 3, .)
-          var2nd.series.id <- var2nd.series.id %>%
-            `if`(var2nd.series.id != 2 || is.null(var2nd.series.id), 2, .)
+          sep <- if (sep != "auto") "auto" else sep
+          header <- if (isTRUE(header)) FALSE else header
+          skip <- if (skip != 4) 4 else skip
+          x.id <- if (x.id != 1) 1 else x.id
+          Intensity.id <- if (Intensity.id != 3) 3 else Intensity.id
+          var2nd.series.id <- if (var2nd.series.id != 2 || is.null(var2nd.series.id)) 2 else var2nd.series.id
           #
           ## following defined by `...`
           #
@@ -1012,15 +1002,13 @@ readEPR_Exp_Specs <- function(path_to_file,
       if (data.structure == "spectra") {
         ## parameter definition (automatize value assignments)
         ## ASSUMING USER CAN MAKE MISTAKES :-)
-        sep <- sep %>% `if`(sep != "auto", "auto", .)
+        sep <- if (sep != "auto") "auto" else sep
         header <- header
         skip <- skip
         if (isFALSE(var2nd.series.cond)) {
-          x.id <- x.id %>% `if`(x.id != 2, 2, .)
-          Intensity.id <- Intensity.id %>%
-            `if`(Intensity.id != 3, 3, .)
-          var2nd.series.id <- var2nd.series.id %>%
-            `if`(!is.null(var2nd.series.id), NULL, .)
+          x.id <- if (x.id != 2) 2 else x.id
+          Intensity.id <- if (Intensity.id != 3) 3 else Intensity.id
+          var2nd.series.id <- if (!is.null(var2nd.series.id)) NULL else var2nd.series.id
         } else {
           #
           # condition for 2nd variable series -->
@@ -1031,11 +1019,9 @@ readEPR_Exp_Specs <- function(path_to_file,
                see `Examples` in the documentation !! ")
           }
           #
-          x.id <- x.id %>% `if`(x.id != 2, 2, .)
-          Intensity.id <- Intensity.id %>%
-            `if`(Intensity.id != 4, 4, .)
-          var2nd.series.id <- var2nd.series.id %>%
-            `if`(var2nd.series.id != 3 || is.null(var2nd.series.id), 3, .)
+          x.id <- if (x.id != 2) 2 else x.id
+          Intensity.id <- if (Intensity.id != 4) 4 else Intensity.id
+          var2nd.series.id <- if (is.null(var2nd.series.id) || var2nd.series.id != 3) 3 else var2nd.series.id
         }
         #
         ## following defined by `...`
@@ -1067,16 +1053,14 @@ readEPR_Exp_Specs <- function(path_to_file,
       if (data.structure == "spectra") {
         ## parameter definition (automatize value assignments)
         ## ASSUMING USER CAN MAKE MISTAKES :-)
-        sep <- sep %>% `if`(sep != "auto", "auto", .)
-        header <- header %>% `if`(isTRUE(header), FALSE, .)
-        skip <- skip %>% `if`(skip != 88, 88, .)
+        sep <- if (sep != "auto") "auto" else sep
+        header <- if (isTRUE(header)) FALSE else header
+        skip <- if (skip != 88) 88 else skip
         #
         if (isFALSE(var2nd.series.cond)) {
-          x.id <- x.id %>% `if`(x.id != 1, 1, .)
-          Intensity.id <- Intensity.id %>%
-            `if`(Intensity.id != 2, 2, .)
-          var2nd.series.id <- var2nd.series.id %>%
-            `if`(!is.null(var2nd.series.id), NULL, .)
+          x.id <- if (x.id != 1) 1 else x.id
+          Intensity.id <- if (Intensity.id != 2) 2 else Intensity.id
+          var2nd.series.id <- if (!is.null(var2nd.series.id)) NULL else var2nd.series.id
         } else {
           stop(" For the recorded EPR spectral series on `Magnettech`\n
              please use the `readEPR_Exp_Specs_multif` function, instead.\n

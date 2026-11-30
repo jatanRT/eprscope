@@ -195,8 +195,8 @@ quantify_EPR_Abs <- function(integ.sigmoid.max,
   Avogadro.No <- constants::syms$na
   #
   ## Definition for `qValue` and `Norm.const`
-  qValue <- qValue %>% `if`(is.null(qValue), 1, .)
-  Norm.const <- Norm.const %>% `if`(is.null(Norm.const), 1, .)
+  qValue <- if (is.null(qValue)) 1 else qValue
+  Norm.const <- if (is.null(Norm.const)) 1 else Norm.const
   #
   ## Additional instrumental parameters
   ## Extracting instrumental parameter values from `.DSC`/`.dsc` or `.par` files
@@ -228,9 +228,9 @@ quantify_EPR_Abs <- function(integ.sigmoid.max,
   }
   ## Two step conditions for the definition of temperature !
   ## 1st check against `Temp.K`
-  Temper.K <- Temper.K %>% `if`(is.null(Temper.K) || is.na(Temper.K), Temp.K, .)
+  Temper.K <- if (is.null(Temper.K) || is.na(Temper.K)) Temp.K else Temper.K
   ## 2nd check if `Temper.K` was NULL
-  Temper.K <- Temper.K %>% `if`(is.null(Temper.K) || is.na(Temper.K), 298, .)
+  Temper.K <- if (is.null(Temper.K) || is.na(Temper.K)) 298 else Temper.K
   #
   ## Boltzmann factor:
   n.B <- (Planck.const * nu.GHz * 1e+9) / (2 * Boltzmann.const * Temper.K)

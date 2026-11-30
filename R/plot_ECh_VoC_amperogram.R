@@ -161,11 +161,7 @@ plot_ECh_VoC_amperogram <- function(data.vat,
    min(data.vat[[x]]),
    max(data.vat[[x]])
    )
-   xlim <- xlim %>% `if`(
-     is.null(xlim),
-     data.x.region,
-     .
-   )
+   xlim <- if (is.null(xlim)) data.x.region else xlim
   ## Define limits for `I` (current,similarly like in case of `x` above)
   ## 10% of the `max` below the `min` and 10% above the `max
   data.I.region <- c(
@@ -176,11 +172,7 @@ plot_ECh_VoC_amperogram <- function(data.vat,
      data.I.region[1] - (data.I.region[2] * 0.1),
      data.I.region[2] * 1.1
    )
-   Ilim <- Ilim %>% `if`(
-     is.null(Ilim),
-     data.I.region.2,
-     .
-   )
+   Ilim <- if (is.null(Ilim)) data.I.region.2 else Ilim
   #
   ## Voltammogram borders for the visualization (see 'coord_cartesian')
   x.start <- xlim[1]

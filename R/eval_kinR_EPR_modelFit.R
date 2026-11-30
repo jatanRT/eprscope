@@ -331,7 +331,7 @@ eval_kinR_EPR_modelFit <- function(data.qt.expr,
   ## because the `time` is already converted into "s" +
   ## + to be sure that following operations proceed without
   ## an error
-  time <- time %>% `if`(time != "time_s", "time_s", .)
+  time <- if (time != "time_s") "time_s" else time
   #
   ## corrected time for CW EPR experiment
   if (isTRUE(time.correct)) {
@@ -487,7 +487,7 @@ eval_kinR_EPR_modelFit <- function(data.qt.expr,
     #
     method <- tolower(method)
     ## redefinition
-    method <- method %>% `if`(length(method) > 1,"pearson", .)
+    method <- if (length(method) > 1) "pearson" else method
     #
     return(stats::cor(df.for.cov.cor,method = method))
   }

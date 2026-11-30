@@ -587,10 +587,8 @@ quantify_EPR_Sim_series <- function(data.spectra.series,
   ## e.g following
   lower.limits <- rep(0,times = (length(data.specs.orig.sim) + 1))
   upper.limits <- rep(0.9,times = (length(data.specs.orig.sim) + 1))
-  optim.params.lower <- optim.params.lower %>%
-    `if`(is.null(optim.params.lower), lower.limits, .)
-  optim.params.upper <- optim.params.upper %>%
-    `if`(is.null(optim.params.upper), upper.limits, .)
+  optim.params.lower <- if (is.null(optim.params.lower)) lower.limits else optim.params.lower
+  optim.params.upper <- if (is.null(optim.params.upper)) upper.limits else optim.params.upper
   #
   ## ====================== MAIN OPTIM. FUNCTIONS & PROGRESS-BAR ======================
   #

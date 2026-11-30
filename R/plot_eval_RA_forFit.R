@@ -595,7 +595,7 @@ plot_eval_RA_forFit <- function(data.fit, ## data frame with at least predicted 
   #
   ## ------------ xlabel (residual plot) definition ----------------
   resid.xlab <-
-    resid.xlab %>% `if`(is.null(resid.xlab),"Fitted or Simulated Values", .)
+    if (is.null(resid.xlab)) "Fitted or Simulated Values" else resid.xlab
   #
   ## condition for x-axis label in residual plot
   resid.xlab.vec <- unlist(strsplit(resid.xlab,"\\s+"))
@@ -657,7 +657,7 @@ plot_eval_RA_forFit <- function(data.fit, ## data frame with at least predicted 
     #
     ## redefinition of `residuals.distro`
     residuals.distro <-
-      residuals.distro %>% `if`(length(residuals.distro) > 1,"norm", .)
+      if (length(residuals.distro) > 1) "norm" else residuals.distro
     #
     ## condition for student's t degrees of freedom
     if (residuals.distro == "t") {

@@ -79,7 +79,7 @@ quantify_EPR_Norm_const <- function(conv.time.ms,
   . <- NULL
   #
   ## Definition of the sweep width
-  Bsw <- Bsw %>% `if`(is.null(Bsw),1,.)
+  Bsw <- if (is.null(Bsw)) 1 else Bsw
   #
   ## Calculation depending on the origin
   if (rg.unit == "db" || rg.unit == "dB"){

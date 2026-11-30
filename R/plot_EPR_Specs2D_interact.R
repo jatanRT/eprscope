@@ -257,7 +257,7 @@ plot_EPR_Specs2D_interact <- function(data.spectra,
     } else {
       ## Legend title
       legend.title.size <-
-        legend.title.size %>% `if`(is.null(legend.title.size),13, .)
+        if (is.null(legend.title.size)) 13 else legend.title.size
       #
       final_plot <- ggplotly(simplePlot,dynamicTicks = TRUE) %>%
         layout(

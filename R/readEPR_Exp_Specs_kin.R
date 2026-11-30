@@ -172,7 +172,7 @@ readEPR_Exp_Specs_kin <- function(path_to_file,
              refer to definition of the `path_to_dsc_par` argument !! ")
     } else {
       path_to_dsc_par <-
-        path_to_dsc_par %>% `if`(is.null(path_to_dsc_par), path.to.dsc, .)
+        if (is.null(path_to_dsc_par)) path.to.dsc else path_to_dsc_par
     }
     #
     ## Qvalue
@@ -185,7 +185,7 @@ readEPR_Exp_Specs_kin <- function(path_to_file,
     #
     ## condition for the Q-Value
     if (is.null(qValue.obtain) || is.na(qValue.obtain)) {
-      qValue.obtain <- qValue %>% `if`(is.null(qValue), 1, .)
+      qValue.obtain <- if (is.null(qValue)) 1 else qValue
       warning("Sensitivity factor or Q-Value WAS NOT FOUND in the `.DSC`/`.dsc`\n
               file !! It is automatically switched to `1`, unless you define\n
               the `qValue` argument !! ")
@@ -209,7 +209,7 @@ readEPR_Exp_Specs_kin <- function(path_to_file,
              refer to definition of the `path_to_dsc_par` argument !! ")
     } else {
       path_to_dsc_par <-
-        path_to_dsc_par %>% `if`(is.null(path_to_dsc_par), path.to.par, .)
+        if (is.null(path_to_dsc_par)) path.to.par else path_to_dsc_par
     }
     #
     ## Qvalue definition
@@ -218,7 +218,7 @@ readEPR_Exp_Specs_kin <- function(path_to_file,
               It is automatically switched to `1`, unless you define\n
               the `qValue` argument !! ")
     }
-    qValue.obtain <- qValue %>% `if`(is.null(qValue), 1, .)
+    qValue.obtain <- if (is.null(qValue)) 1 else qValue
   }
   #
   ## ------------------ 'Kinetic' instrum. params --------------------
@@ -232,10 +232,10 @@ readEPR_Exp_Specs_kin <- function(path_to_file,
   if (exists("x.id")) {
     x.id <- switch(
       3 - origin.cond.all(origin = origin),
-      x.id %>% `if`(x.id != 2, 2, .), ## check xenon
-      x.id %>% `if`(x.id != 1 || x.id != 2,
-                    switch(2 - binary.cond, 2, 1), .), ## magnettech (maybe for future?:-))
-      x.id %>% `if`(x.id != 1, 1, .) ## check winepr
+      if (x.id != 2) 2 else x.id, ## check xenon
+      ## magnettech (maybe for higher 📦 versions?:-)):
+      if (x.id != 1 || x.id != 2) switch(2 - binary.cond, 2, 1) else x.id,
+      if (x.id != 1) 1 else x.id ## check winepr
     )
   } else {
     x.id <- switch(
@@ -255,9 +255,9 @@ readEPR_Exp_Specs_kin <- function(path_to_file,
   if (exists("Intensity.id")) {
     Intensity.id <- switch(
       3 - origin.cond.all(origin = origin),
-      Intensity.id %>% `if`(Intensity.id != 4, 4, .), ## check xenon
+      if (Intensity.id != 4) 4 else Intensity.id, ## check xenon
       switch(2 - binary.cond, 4, Intensity.id), ## magnettech (maybe for future?:-))
-      Intensity.id %>% `if`(Intensity.id != 3, 3, .) ## check winepr
+      if (Intensity.id != 3) 3 else Intensity.id ## check winepr
     )
   } else {
     Intensity.id <- switch(
@@ -276,13 +276,11 @@ readEPR_Exp_Specs_kin <- function(path_to_file,
   ## `var2nd.series.id`
   var2nd.series.id <- switch(
     3 - origin.cond.all(origin = origin),
-    var2nd.series.id %>%
-      `if`(var2nd.series.id != 3 || is.null(var2nd.series.id), 3, .),
+    if (var2nd.series.id != 3 || is.null(var2nd.series.id)) 3 else var2nd.series.id,
     stop(" For the recorded EPR spectral series on `Magnettech`\n
              please use the `readEPR_Exp_Specs_multif` function, instead.\n
              Spectra are saved/stored individually on such machine !! "),
-    var2nd.series.id %>%
-      `if`(var2nd.series.id != 2 || is.null(var2nd.series.id), 2, .)
+    if (var2nd.series.id != 2 || is.null(var2nd.series.id)) 2 else var2nd.series.id
   )
   #
   ## ----------------------------------------------------
@@ -334,8 +332,7 @@ readEPR_Exp_Specs_kin <- function(path_to_file,
     ## Re-definition for `time.delta.slice`
     ## ASSUMING USER CAN MAKE MISTAKES :-)
     time.delta.slice <-
-      time.delta.slice %>%
-      `if`(is.null(time.delta.slice),1, .)
+      if (is.null(time.delta.slice)) 1 else time.delta.slice
   }
   #
   if (time.unit == "s" || time.unit == "unitless" ||

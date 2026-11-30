@@ -102,7 +102,7 @@ eval_FWHMx_Spec <- function(data.spectr.integ,
   ## otherwise use predefined vector
   data.x.region <-
     c(min(data.spectr.integ[[x]]), max(data.spectr.integ[[x]]))
-  xlim <- xlim %>% `if`(is.null(xlim), data.x.region, .)
+  xlim <- if (is.null(xlim)) data.x.region else xlim
   #
   # ====================================================================
   #

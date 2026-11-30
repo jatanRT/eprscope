@@ -495,27 +495,24 @@ optim_for_EPR_fitness <- function(method = "neldermead",
   if (method == "pswarm"){
     #
     ## definition for the `pswarm.type`
-    pswarm.type <- pswarm.type %>% `if`(is.null(pswarm.type),"SPSO2007", .)
+    pswarm.type <- if (is.null(pswarm.type)) "SPSO2007" else pswarm.type
     #
     ## definition => size of particle swarm
     ## `floor(10+2*sqrt(optim.params.length))` is the default one (for "SPSO2007")
     ## or 40 (for "SPSO2011")
     if (pswarm.type == "SPSO2007") {
-      pswarm.size <- pswarm.size %>%
-        `if`(is.null(pswarm.size),floor(10+2*sqrt(optim.params.length)), .)
+      pswarm.size <- if (is.null(pswarm.size)) floor(10+2*sqrt(optim.params.length)) else pswarm.size
       if (pswarm.size >= 40) {
         message(" Please, use the `pswarm.type = SPSO2011` for such high number of particles ! ")
       }
     }
     if (pswarm.type == "SPSO2011") {
-      pswarm.size <- pswarm.size %>% `if`(is.null(pswarm.size),40, .)
+      pswarm.size <- if (is.null(pswarm.size)) 40 else pswarm.size
     }
     #
     ## definition => particle swarm diameter
     ## `sqrt(sum((upper - lower)^2))` ("Euclidean Distance") is the default one
-    pswarm.diameter <- pswarm.diameter %>%
-      `if`(is.null(pswarm.diameter),
-           sqrt(sum((upper - lower)^2)), .)
+    pswarm.diameter <- if (is.null(pswarm.diameter)) sqrt(sum((upper - lower)^2)) else pswarm.diameter
     #
     ## control of the PSO function
     contrl.list.pso <-

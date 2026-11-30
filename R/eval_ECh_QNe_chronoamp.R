@@ -176,15 +176,12 @@ eval_ECh_QNe_chronoamp <- function(data.at,
     min(data.at[[time]]),
     max(data.at[[time]])
   )
-  tlim <- tlim %>% `if`(
-    is.null(tlim),
-    data.at.time.region, .
-  )
+  tlim <- if (is.null(tlim)) data.at.time.region else tlim
   #
   ## Time unit conversion with a new column
   if (time.unit == "s"){
     ## rename time column
-    time <- time %>% `if`(time != "time_s","time_s", .)
+    time <- if (time != "time_s") "time_s" else time
     ## take the data as it is
     data.at <- data.at
   } else if (time.unit == "ms") {
@@ -204,7 +201,7 @@ eval_ECh_QNe_chronoamp <- function(data.at,
   ## Current unit conversion with a new column
   if (Current.unit == "A"){
     ## rename column
-    Current <- Current %>% `if`(Current != "I_A","I_A", .)
+    Current <- if (Current != "I_A") "I_A" else Current
     ## take the data as it is
     data.at <- data.at
   } else if (Current.unit == "mA") {

@@ -556,7 +556,7 @@ eval_kinR_Eyring_GHS <- function(data.kvT,
     #
     method <- tolower(method)
     ## redefinition
-    method <- method %>% `if`(length(method) > 1,"pearson", .)
+    method <- if (length(method) > 1) "pearson" else method
     #
     return(stats::cor(df.for.cov.cor,method = method))
   }

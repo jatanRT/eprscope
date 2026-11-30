@@ -305,7 +305,7 @@ present_EPR_Sim_Spec <- function(data.spectr.expr,
   B.max <- max(c(Bmax.expr,Bmax.sim))
   #
   ## definition/condition for the `Blim`
-  Blim <- Blim %>% `if`(is.null(Blim),c(B.min,B.max), .)
+  Blim <- if (is.null(Blim)) c(B.min,B.max) else Blim
   #
   ## B (x) label for the plot:
     xlab <- bquote(italic(B) ~ "(" ~ .(B.unit) ~ ")")

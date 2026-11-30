@@ -178,12 +178,12 @@ eval_peakPick_Spec <- function(data.spectr,
     c(min(data.spectr[[Intensity]]),max(data.spectr[[Intensity]]))
   data.y.region.2 <-
     c(data.y.region[1]  - (data.y.region[2] * 0.2),data.y.region[2] * 1.2)
-  Ilim <- Ilim %>% `if`(is.null(Ilim),data.y.region.2, .)
+  Ilim <- if (is.null(Ilim)) data.y.region.2 else Ilim
   #
   ## Define limits if `xlim = NULL` take the entire data region
   ## otherwise use predefined vector
   data.x.region <- c(min(data.spectr[[x]]), max(data.spectr[[x]]))
-  xlim <- xlim %>% `if`(is.null(xlim), data.x.region, .)
+  xlim <- if (is.null(xlim)) data.x.region else xlim
   #
   ## ------------------- Calculations: --------------------
   #
@@ -191,7 +191,7 @@ eval_peakPick_Spec <- function(data.spectr,
   ## expecting mistakes :-)
   if (grepl("deriv|Deriv",lineSpecs.form)){
     if (isFALSE(double.sided)){
-      double.sided <- double.sided %>% `if`(isFALSE(double.sided),TRUE,.)
+      double.sided <- if (isFALSE(double.sided)) TRUE else double.sided
       message(" For the derivative line form both positive and negative values\n
               are taken. Therefore, the `double.sided` argument \n
               was automamtically set to TRUE. ")
@@ -201,7 +201,7 @@ eval_peakPick_Spec <- function(data.spectr,
   }
   if (grepl("integ|Integ|absorpt|Absorpt",lineSpecs.form)){
     if (isTRUE(double.sided)){
-      double.sided <- double.sided %>% `if`(isTRUE(double.sided),FALSE,.)
+      double.sided <- if (isTRUE(double.sided)) FALSE else double.sided
       message(" For the integrated/absorption line form only positive values\n
               are taken. Therefore, the `double.sided` argument \n
               was automamtically set to FALSE. "
@@ -217,15 +217,11 @@ eval_peakPick_Spec <- function(data.spectr,
   #
   ## definition for default `min.peak.height`/threshold
   min.peak.height <-
-    min.peak.height %>%
-    `if`(is.null(min.peak.height),
-         0.2 * max(data.spectr[[Intensity]]), .)
+    if (is.null(min.peak.height)) 0.2 * max(data.spectr[[Intensity]]) else min.peak.height
   #
   ## definition for `min.peak.dist` - two consecutive points
   min.peak.dist <-
-    min.peak.dist %>%
-    `if` (is.null(min.peak.dist),
-          round(0.5 / (data.spectr[[x]][2] - data.spectr[[x]][1])), .)
+    if (is.null(min.peak.dist)) round(0.5 / (data.spectr[[x]][2] - data.spectr[[x]][1])) else min.peak.dist
   #
   peaks.list <-
     findpeaks(
