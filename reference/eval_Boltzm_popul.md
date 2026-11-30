@@ -89,9 +89,9 @@ Boltzmann distribution like (including the degeneracies \\g_i\\):
 \$\$a_i = 100\\ (g_i\\\exp\[-\Delta \varepsilon_i/(C\\T)\])\\/\\(\sum_i
 g_i\\\exp\[-\Delta \varepsilon_i/(C\\T)\])\$\$ where \\\Delta
 \varepsilon_i = \varepsilon_i-\min(\varepsilon)\\, the coefficient
-\\100\\ converts the fractions into \\\\\\ and a general constant \\C\\
-depends on the energy unit (see also the corresponding `energy.unit`
-function argument). For molar energies (e.g. `"kJ/mol"` or
+\\100\\ converts the fractions into \\\\\\ and the general constant
+\\C\\ depends on the energy unit (see also the corresponding
+`energy.unit` function argument). For molar energies (e.g. `"kJ/mol"` or
 `"kcal/mol"`), the \\C\\ equals to \\R\\ (molar gas constant, optionally
 multiplied by a specific conversion factor), while for the `"Hartree"`
 and `"eV"`, the \\C\\ corresponds to \\k\_{\text{B}}\\ (Boltzmann
