@@ -59,7 +59,10 @@
 * *Spearman* and *Kendall* **correlation coefficient** options added 
   to all `cor.df` fitting outputs, which is right now represented by a function
   with the `method = c("pearson","spearman","kendall")` 
-  argument (default: `"pearson"`)
+  argument (default: `"pearson"`) + measures like mean (bias), median, 
+  median absolute deviation, skewness and kurtosis are available
+  by the residual analysis output (refer to the `plot_eval_RA_forFit` 
+  documentation)
 
 ### New Functions/Files/Vignettes
 
