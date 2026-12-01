@@ -25,7 +25,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">eprscope</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.18</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.19</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -57,6 +57,35 @@
       <small>Source: <a href="https://github.com/jatanRT/eprscope/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.1.19" id="eprscope-0119">eprscope 0.1.19<a class="anchor" aria-label="anchor" href="#eprscope-0119"></a></h2>
+<div class="section level3">
+<h3 id="id_2026-0-1-19">2026-12-01<a class="anchor" aria-label="anchor" href="#id_2026-0-1-19"></a></h3>
+<div class="section level4">
+<h4 id="bug-fixescritical-updates-0-1-19">Bug Fixes/Critical Updates<a class="anchor" aria-label="anchor" href="#bug-fixescritical-updates-0-1-19"></a></h4>
+<ul><li><p>code coverage testing added to (Git(Hub)) continuous integration, the package testing has been significantly expanded, right now the <code>codecov</code> displays the actual coverage in %</p></li>
+<li><p>fixed bug where the general variable assignment/re-definition condition like “<code>if</code>(expression, assignment,…)”, e.g. “qValue &lt;- qvalue %&gt;% <code>if</code>(is.null(qValue), 1, .)”, was replaced by the plain <em>R</em> condition like <code>qValue &lt;- if (is.null(qValue)) 1 else qValue</code>, throughout the entire package, because the old one induced errors, especially using the code coverage testing + hierarchy of conditions (if two or more conditions applied simultaneously) has been updated in the general <code>readEPR_Exp_Specs</code>, therefore the <em>WinEpr</em> binaries (<code>.spc</code>) are correctly read right now (check out the corresponding examples)</p></li>
+<li><p>several small fixes and/or updates in documentation (functions, including Examples + vignettes)</p></li>
+<li><p><em>R</em> refused to register a global handler while using the progress bar (particularly for the <code>quantify_EPR_Sim_series</code>) and displayed errors during testing, therefore <code>handlers(global = TRUE)</code> / <code>handlers("progress")</code> were removed and the entire optimization loop is now wrapped in the <code>with_progress</code> function, using the <code>handlers = handler_progress()</code> argument, so the progress bar only exists for the length of the loop + several tests and examples added, related to the <code>quantify_EPR_Sim_series</code> function, in order to increase the quality of code</p></li>
+<li><p>package <code>Imports</code> reorganized/updated</p></li>
+<li><p>while zooming the interactive <code>plotly</code> EPR spectra, the <em>x</em>-axis scale was not displayed with a sufficient number of axis tick marks, therefore the graph was hard to read, even when saved as a figure, now, the <em>x</em>-scaling is properly displayed with additional tick marks (using the <code>dynamicTicks = TRUE</code>) + added option to display and use various drawing elements for the <code>plot_EPR_Specs2D_interact</code> (see the corresponding <code>add.draw.buttons</code> function argument)</p></li>
+</ul></div>
+<div class="section level4">
+<h4 id="updates-0-1-19">Updates<a class="anchor" aria-label="anchor" href="#updates-0-1-19"></a></h4>
+<ul><li><p>instrumental parameters (<code>spec.expr.params</code>) as well as list of interacting nuclei (<code>nuclear.system</code>) were added to output lists of simulation fitting functions (<code>eval_sim_EPR_isoFit</code>, <code>eval_sim_EPR_isoFit_space</code> + new function <code>eval_sim_EPR_isoFitb</code>, see below) in order to easily perform subsequent EPR simulations by the <code>eval_sim_EPR_iso</code>, if needed</p></li>
+<li><p>code in several functions → cleaned up in order to be more readable</p></li>
+<li><p>option to perform <strong>weighted least-squares</strong> (<em>WLS</em>) optimization/fitting was added to relevant functions (see e.g. <code>eval_sim_EPR_isoFit</code>, <code>eval_kinR_EPR_modelFit</code> or <code>eval_kinR_Eyring_GHS</code>) + the <code>plot_eval_RA_forFit</code> has been updated accordingly, where it also displays information (on all corresponding graphs) whether the fitting/optimization was done by the <em>OLS</em> (ordinary <em>LS</em>) or <em>WLS</em></p></li>
+<li><p><em>Spearman</em> and <em>Kendall</em> <strong>correlation coefficient</strong> options added to all <code>cor.df</code> fitting outputs, which is right now represented by a function with the <code>method = c("pearson","spearman","kendall")</code> argument (default: <code>"pearson"</code>)</p></li>
+</ul></div>
+<div class="section level4">
+<h4 id="new-functionsfilesvignettes-0-1-19">New Functions/Files/Vignettes<a class="anchor" aria-label="anchor" href="#new-functionsfilesvignettes-0-1-19"></a></h4>
+<ul><li><p>even though the interactive fitting/optimization, for the <em>Shiny</em> app (see the <code>shinyApp01</code> or <code>plot_eval_ExpSim_app</code>) is still in development, the new <code>eval_sim_EPR_isoFitb</code> with the similar functionality is already available, basically, it’s based on the <code>eval_sim_EPR_isoFit</code>, however the <strong>optimization/fitting</strong> <strong>process</strong> can be <strong>checked in the real-time</strong> right now, showing the actual sum of residual squares (<em>RSS</em>), <em>Akaike</em> and <em>Bayesian</em> information criteria as well as residuals, all vs <em>iteration</em> (in one bigger <code>ggplot2</code> panel) + simultaneously optimized parameter values are displayed in the <em>R</em> console, a corresponding alternative (to <code>eval_sim_EPR_isoFit</code>) code snippet/script was also added to the <code>shinyApp01</code> / <code>plot_eval_ExpSim_app</code> output</p></li>
+<li><p>now, the quality of fit diagnostics (especially for the simulated EPR spectra) is expanded by the <code>eval_CCC_forFit</code> function, which evaluates the <em><strong>C</strong>oncordance <strong>C</strong>orrelation <strong>C</strong>oefficients</em> and these are more suitable to figure out the (qualitative + quantitative) agreement between the observation and the model/fit than by <code>"pearson"</code>, based on deviations from the 45 degree identity line</p></li>
+<li><p>the new <code>eval_Boltzm_popul</code> function evaluates abundances of conformers / molecules based on their free energies and the Boltzmann distribution, these can be used to calculate the Boltzmann weighted average of a specific property (e.g. hyperfine coupling constants), afterwards</p></li>
+<li><p>the new <code>Triarylamine_radCat_decay_9thSpec_Sim.csv</code> file, generated by the <code>shinyApp01</code> / <code>plot_eval_ExpSim_app</code> was added to general database (check out the <code>Package Datasets</code> article / vignette) because it is used in the <code>quantify_EPR_Sim_series</code> <em>Examples</em> as well as for testing, it actually correspond to simulated EPR spectrum of triarylamine radical cation (9th spectrum from the kinetics / time series to explore the stability of that radical)</p></li>
+</ul></div>
+</div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.18" id="eprscope-0118">eprscope 0.1.18<a class="anchor" aria-label="anchor" href="#eprscope-0118"></a></h2>
 <div class="section level3">
