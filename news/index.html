@@ -54,7 +54,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/jatanRT/eprscope/blob/v0.1.19/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/jatanRT/eprscope/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
     <div class="section level2">
@@ -75,7 +75,7 @@
 <ul><li><p>instrumental parameters (<code>spec.expr.params</code>) as well as list of interacting nuclei (<code>nuclear.system</code>) were added to output lists of simulation fitting functions (<code>eval_sim_EPR_isoFit</code>, <code>eval_sim_EPR_isoFit_space</code> + new function <code>eval_sim_EPR_isoFitb</code>, see below) in order to easily perform subsequent EPR simulations by the <code>eval_sim_EPR_iso</code>, if needed</p></li>
 <li><p>code in several functions → cleaned up in order to be more readable</p></li>
 <li><p>option to perform <strong>weighted least-squares</strong> (<em>WLS</em>) optimization/fitting was added to relevant functions (see e.g. <code>eval_sim_EPR_isoFit</code>, <code>eval_kinR_EPR_modelFit</code> or <code>eval_kinR_Eyring_GHS</code>) + the <code>plot_eval_RA_forFit</code> has been updated accordingly, where it also displays information (on all corresponding graphs) whether the fitting/optimization was done by the <em>OLS</em> (ordinary <em>LS</em>) or <em>WLS</em></p></li>
-<li><p><em>Spearman</em> and <em>Kendall</em> <strong>correlation coefficient</strong> options added to all <code>cor.df</code> fitting outputs, which is right now represented by a function with the <code>method = c("pearson","spearman","kendall")</code> argument (default: <code>"pearson"</code>)</p></li>
+<li><p><em>Spearman</em> and <em>Kendall</em> <strong>correlation coefficient</strong> options added to all <code>cor.df</code> fitting outputs, which is right now represented by a function with the <code>method = c("pearson","spearman","kendall")</code> argument (default: <code>"pearson"</code>) + measures like mean (bias), median, median absolute deviation, skewness and kurtosis are available by the residual analysis output (refer to the <code>plot_eval_RA_forFit</code> documentation)</p></li>
 </ul></div>
 <div class="section level4">
 <h4 id="new-functionsfilesvignettes-0-1-19">New Functions/Files/Vignettes<a class="anchor" aria-label="anchor" href="#new-functionsfilesvignettes-0-1-19"></a></h4>
