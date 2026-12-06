@@ -23,6 +23,7 @@ present_EPR_Sim_Spec(
   Intensity.expr = "dIepr_over_dB",
   Intensity.sim = "dIeprSim_over_dB",
   Intensity.shift.ratio = 1.2,
+  Intensity.sim.factor = 1,
   B.shift = 0,
   lineSpecs.form = "derivative",
   line.color.expr = "red",
@@ -90,6 +91,20 @@ present_EPR_Sim_Spec(
   `Intensity.shift.ratio = 1.2`, other common values : `0.6`,`0.8`,
   `1.2`,`1.1`. If the `Intensity.shift.ratio = NULL`, BOTH SPECTRA ARE
   PRESENTED IN OVERLAY MODE !
+
+- Intensity.sim.factor:
+
+  Numeric value \\\leq 1\\, corresponding to multiplication of
+  normalized intensity of the simulated spectrum in order to present the
+  sim. spectrum with lower intensity than the normalized one, i.e. the
+  presented simulated spectrum intensity is not normalized on the
+  experiment. **Default**: `Intensity.factor = 1` (normalized intensity
+  is presented). If e.g. `Intensity.factor = 0.5`, the simulated
+  spectrum intensity is presented as a half of the experimental one,
+  however the normalized sim. intensity is still available as a
+  variable/column within the returned data frame (`df`, see the `Value`)
+  and the actual/updated simulated intensity corresponds to
+  `df[[Intensity.sim]]` variable/column.
 
 - B.shift:
 
@@ -216,6 +231,19 @@ present_EPR_Sim_Spec(
 present_EPR_Sim_Spec(
   data.spectr.expr = data.spectrum.expr,
   data.spectr.sim = data.spectrum.sim$df,
+  Intensity.shift.ratio = NULL,
+) + plot_theme_NoY_ticks(legend.text =
+           ggplot2::element_text(size = 13)
+           )
+
+#
+## comparison of both spectra
+## in overlay mode with intensity factor
+## smaller than 1
+present_EPR_Sim_Spec(
+  data.spectr.expr = data.spectrum.expr,
+  data.spectr.sim = data.spectrum.sim$df,
+  Intensity.sim.factor = 0.54,
   Intensity.shift.ratio = NULL,
 ) + plot_theme_NoY_ticks(legend.text =
            ggplot2::element_text(size = 13)
