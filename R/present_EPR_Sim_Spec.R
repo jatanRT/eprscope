@@ -45,6 +45,14 @@
 #'   spectrum offset, \strong{default}: \code{Intensity.shift.ratio = 1.2}, other common
 #'   values : \code{0.6},\code{0.8}, \code{1.2},\code{1.1}. If the \code{Intensity.shift.ratio = NULL},
 #'   BOTH SPECTRA ARE PRESENTED IN OVERLAY MODE !
+#' @param Intensity.sim.factor Numeric value \eqn{\leq 1}, corresponding to multiplication of normalized intensity
+#'   of the simulated spectrum in order to present the sim. spectrum with lower intensity than the normalized one,
+#'   i.e. the presented simulated spectrum intensity is not normalized on the experiment. \strong{Default}:
+#'   \code{Intensity.factor = 1} (normalized intensity is presented). If e.g. \code{Intensity.factor = 0.5},
+#'   the simulated spectrum intensity is presented as a half of the experimental one, however the normalized
+#'   sim. intensity is still available as a variable/column within the returned data frame (\code{df},
+#'   see the \code{Value}) and the actual/updated simulated intensity corresponds to \code{df[[Intensity.sim]]}
+#'   variable/column.
 #' @param B.shift Numeric, difference between the \eqn{B_{center}} of simulated and experimental spectrum,
 #'   that can be caused by switching ON the Teslameter. It refers to simulated spectrum, \strong{default}:
 #'   \code{B.shift = 0} (\strong{NOTE}: It depends on the \code{B} parameter. If \code{B.unit = "mT"} =>
@@ -127,6 +135,18 @@
 #' present_EPR_Sim_Spec(
 #'   data.spectr.expr = data.spectrum.expr,
 #'   data.spectr.sim = data.spectrum.sim$df,
+#'   Intensity.shift.ratio = NULL,
+#' ) + plot_theme_NoY_ticks(legend.text =
+#'            ggplot2::element_text(size = 13)
+#'            )
+#' #
+#' ## comparison of both spectra
+#' ## in overlay mode with intensity factor
+#' ## smaller than 1
+#' present_EPR_Sim_Spec(
+#'   data.spectr.expr = data.spectrum.expr,
+#'   data.spectr.sim = data.spectrum.sim$df,
+#'   Intensity.sim.factor = 0.54,
 #'   Intensity.shift.ratio = NULL,
 #' ) + plot_theme_NoY_ticks(legend.text =
 #'            ggplot2::element_text(size = 13)
@@ -221,6 +241,7 @@ present_EPR_Sim_Spec <- function(data.spectr.expr,
                                  Intensity.expr = "dIepr_over_dB",
                                  Intensity.sim = "dIeprSim_over_dB",
                                  Intensity.shift.ratio = 1.2, ## ca be also `NULL`
+                                 Intensity.sim.factor = 1,
                                  B.shift = 0,
                                  lineSpecs.form = "derivative",
                                  line.color.expr = "red",
@@ -265,14 +286,35 @@ present_EPR_Sim_Spec <- function(data.spectr.expr,
       both.spectr.data[[Intensity.sim]]
   }
   #
+  ## additional intensity multiply by a factor <= 1
+  ## in order to be more flexible to present
+  ## optional simulation component(s) with lower intensities
+  if (Intensity.sim.factor < 0 || Intensity.sim.factor > 1) {
+    stop(" The `Intensity.sim.factor` argument must positive and <= 1 ! ")
+  }
+  if (Intensity.sim.factor != 1) {
+    both.spectr.data[[Intensity.sim]] <-
+      both.spectr.data[[paste0("Norm_", Intensity.sim)]] *
+      Intensity.sim.factor
+  }
+  #
   ## Shift the Sim. spectrum below the Exp. one
   if (is.null(Intensity.shift.ratio)){
+    #
     both.spectr.data[[paste0("Norm_", Intensity.sim)]] <-
       both.spectr.data[[paste0("Norm_", Intensity.sim)]]
+    #
   } else {
+    #
     both.spectr.data[[paste0("Norm_", Intensity.sim)]] <-
       both.spectr.data[[paste0("Norm_", Intensity.sim)]] -
       diff_Intens_expr / Intensity.shift.ratio
+    #
+    if (Intensity.sim.factor != 1) {
+      both.spectr.data[[Intensity.sim]] <-
+        both.spectr.data[[Intensity.sim]] -
+        diff_Intens_expr / Intensity.shift.ratio
+    }
   }
   #
   ## Shift the B of the simulated spectrum (B/g-factor
@@ -338,7 +380,11 @@ present_EPR_Sim_Spec <- function(data.spectr.expr,
     geom_line(
       aes(
         x = .data[[paste0("Bsim_", B.unit)]],
-        y = .data[[paste0("Norm_",Intensity.sim)]],
+        y = switch (
+          2 - (Intensity.sim.factor != 1),
+          .data[[Intensity.sim]],
+          .data[[paste0("Norm_",Intensity.sim)]]
+        ),
         color = "Simulation"
       ),
       linewidth = line.width

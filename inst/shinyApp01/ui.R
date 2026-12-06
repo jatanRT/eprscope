@@ -203,6 +203,14 @@ ui <- fluidPage(
           )
         ),
         uiOutput("Bslider"), ## range for the simulated spectrum
+        shiny::tags$h4("Sim. Intensity Factor"),
+        numericInput(
+          inputId = "intensitySimFactor",
+          label = shiny::HTML("Multiply Sim. Intenstity by factor &#8804; 1"),
+          value = 1.00,
+          min = 1e-6,
+          max = 1.00
+        ),
         shiny::tags$h4("Parameter Estimation"),
         numericInput(
           inputId = "giso",

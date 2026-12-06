@@ -352,6 +352,17 @@ server <- function(input, output, session) {
     sim.spec.df
   })
   #
+  ## spectral (sim. + expr overlay)
+  ## spectrum overlay conditions
+  overlay <- reactiveValues(val = NULL)
+  observe({
+    if (isTRUE(input$simOverlay)){
+      overlay$val <- NULL
+    } else {
+      overlay$val <- 1.1
+    }
+  })
+  #
   ## function for experimental and simulated spectrum plot:
   expr_sim_plot <- reactive({
     ## ----- title and caption for the plot ------
@@ -453,19 +464,12 @@ server <- function(input, output, session) {
       )
     }
     #
-    ## spectrum overlay conditions
-    overlay <- NULL
-    if (isTRUE(input$simOverlay)){
-      overlay <- overlay
-    } else {
-      overlay <- 1.1
-    }
-    #
     ##  ---- final spectrum comparison ------
     plot.expr.sim <- present_EPR_Sim_Spec(
       data.spectr.expr = expr_data(),
       data.spectr.sim = sim_data(),
-      Intensity.shift.ratio = overlay,
+      Intensity.shift.ratio = overlay$val,
+      Intensity.sim.factor = input$intensitySimFactor,
       line.color.expr = input$exprColor,
       line.color.sim = input$simColor,
       Blim = input$Brange,
@@ -508,6 +512,8 @@ server <- function(input, output, session) {
     present_EPR_Sim_Spec(
       data.spectr.expr = expr_data(),
       data.spectr.sim = sim_data(),
+      Intensity.shift.ratio = overlay$val,
+      Intensity.sim.factor = input$intensitySimFactor,
       Blim = input$Brange,
       B.unit = input$Bunit,
       output.df = TRUE
@@ -716,6 +722,8 @@ server <- function(input, output, session) {
       sim_df <- present_EPR_Sim_Spec(
         data.spectr.expr = expr_data(),
         data.spectr.sim  = sim_data(),
+        Intensity.shift.ratio = overlay$val,
+        Intensity.sim.factor = input$intensitySimFactor,
         Blim = input$Brange,
         B.unit = input$Bunit,
         output.df = TRUE
