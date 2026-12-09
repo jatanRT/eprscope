@@ -72,3 +72,44 @@ test_that("g-Value of the integrated (simulated) EPR spectrum (with HF structure
   #
 })
 #
+## ----------------------- Experimental aminoxyl spectrum --------------------------
+#
+test_that("g-Value of the experimental aminoxyl (derivative) EPR spectrum properly extracted.",{
+  #
+  ## first of all load the experimental file example
+  ## to read the parameters
+  aminoxyl.rad.path.params <-
+    load_data_example(file = "Aminoxyl_radical_a.DSC")
+  aminoxyl.rad.params <-
+    readEPR_params_tabs(aminoxyl.rad.path.params)$params
+  #
+  ## load the experimental data file
+  aminoxyl.rad.path.data <-
+    load_data_example(file = "Aminoxyl_radical_a.DTA")
+  aminoxyl.rad.data <-
+    readEPR_Exp_Specs(
+      path_to_file = aminoxyl.rad.path.data,
+      qValue = aminoxyl.rad.params %>%
+        dplyr::filter(Parameter == "QValue") %>%
+        dplyr::pull(Value)
+    )
+  #
+  ## observed g
+  g.expr.check <- 2.0054
+  #
+  ## evaluate g
+  g.eval <-
+    eval_gFactor_Spec(
+      data.spectr = aminoxyl.rad.data,
+      nu.GHz = aminoxyl.rad.params %>%
+        dplyr::filter(Parameter == "Frequency") %>%
+        dplyr::pull(Value),
+      B.unit = "mT",
+      B = "B_mT"
+    ) %>% round(digits = 4)
+  #
+  ## comparison of the experimental `g`s ->
+  ## slightly higher tolerance
+  expect_equal(g.eval,g.expr.check,tolerance = 1e-4)
+  #
+})
