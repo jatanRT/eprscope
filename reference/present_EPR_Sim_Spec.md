@@ -96,15 +96,15 @@ present_EPR_Sim_Spec(
 
   Numeric value \\\leq 1\\, corresponding to multiplication of
   normalized intensity of the simulated spectrum in order to present the
-  sim. spectrum with lower intensity than the normalized one, i.e. the
-  presented simulated spectrum intensity is not normalized on the
-  experiment. **Default**: `Intensity.factor = 1` (normalized intensity
-  is presented). If e.g. `Intensity.factor = 0.5`, the simulated
-  spectrum intensity is presented as a half of the experimental one,
-  however the normalized sim. intensity is still available as a
-  variable/column within the returned data frame (`df`, see the `Value`)
-  and the actual/updated simulated intensity corresponds to
-  `df[[Intensity.sim]]` variable/column.
+  sim. spectrum with a lower intensity than that of the normalized one,
+  i.e. the presented simulated spectrum intensity is not normalized on
+  the experiment. **Default**: `Intensity.factor = 1` (normalized
+  intensity is presented). If e.g. `Intensity.factor = 0.5`, the
+  simulated spectrum intensity is presented as a half of the
+  experimental one, however the normalized sim. intensity is still
+  available as a variable/column within the returned data frame (`df`,
+  see the `Value`) and the actual/updated simulated intensity
+  corresponds to `df[[Intensity.sim]]` variable/column.
 
 - B.shift:
 

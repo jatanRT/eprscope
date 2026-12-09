@@ -1,5 +1,27 @@
 # Changelog
 
+## eprscope 0.1.19.1
+
+### 2026-12-09
+
+#### Bug Fixes/Critical Updates
+
+- the input for simulation of several radical components by the
+  `eval_sim_EPR_iso_combo` has been simplified, now these components are
+  defined “radical-by-radical” to make it clearer as well as to be
+  consistent with the `eval_sim_EPR_iso` and higher package versions
+  where a more complex optimization of the EPR simulated
+  components/radicals is planned
+
+- small fixes and/or updates in documentation (functions, including
+  Examples + vignettes) + code cleaning + tests updated
+
+- an optional simulated intensity multiplication factor/argument was
+  added to the `present_EPR_Sim_Spec` (as well as to the `shinyApp01` /
+  `plot_eval_ExpSim_app` ) in order to better combine the corresponding
+  outputs either with the `quantify_EPR_Sim_series` and/or with the
+  above-mentioned `eval_sim_EPR_iso_combo`
+
 ## eprscope 0.1.19
 
 ### 2026-12-01

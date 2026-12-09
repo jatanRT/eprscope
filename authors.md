@@ -12,7 +12,7 @@ Source:
 
 Tarábek, J. (2026). eprscope: Processing and Analysis of Electron
 Paramagnetic Resonance (EPR) Data and Spectra in Chemistry (Version
-0.1.19) \[Computer software\]. Zenodo.
+0.1.19.1) \[Computer software\]. Zenodo.
 https://doi.org/10.5281/zenodo.24723878
 
     @Manual{,
@@ -20,7 +20,7 @@ https://doi.org/10.5281/zenodo.24723878
                   Paramagnetic Resonance (EPR) Data and Spectra in Chemistry},
       author = {Ján Tarábek},
       year = {2026},
-      note = {R package version 0.1.19},
+      note = {R package version 0.1.19.1},
       url = {https://doi.org/10.5281/zenodo.24723878},
       doi = {10.5281/zenodo.24723878},
     }
