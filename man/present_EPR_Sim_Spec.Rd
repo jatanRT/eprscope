@@ -58,7 +58,7 @@ values : \code{0.6},\code{0.8}, \code{1.2},\code{1.1}. If the \code{Intensity.sh
 BOTH SPECTRA ARE PRESENTED IN OVERLAY MODE !}
 
 \item{Intensity.sim.factor}{Numeric value \eqn{\leq 1}, corresponding to multiplication of normalized intensity
-of the simulated spectrum in order to present the sim. spectrum with lower intensity than the normalized one,
+of the simulated spectrum in order to present the sim. spectrum with a lower intensity than that of the normalized one,
 i.e. the presented simulated spectrum intensity is not normalized on the experiment. \strong{Default}:
 \code{Intensity.factor = 1} (normalized intensity is presented). If e.g. \code{Intensity.factor = 0.5},
 the simulated spectrum intensity is presented as a half of the experimental one, however the normalized

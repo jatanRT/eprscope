@@ -138,7 +138,7 @@
 #'   \eqn{\Delta B_{\text{pp}}} (if \code{lineSpecs.form = "derivative"}) or to \eqn{FWHM}
 #'   (if \code{lineSpecs.form = "integrated"} or if \code{lineSpecs.form = "absorption"}).
 #'   The unit of values must coincide with those used in \code{instrum.params} as well as with \code{B.unit}.
-#' @param lineG.content Numeric value between \code{0} and \code{1} referring to content of \emph{Gaussian} line form.
+#' @param lineG.content Numeric value between \code{0} and \code{1}, referring to the content of \emph{Gaussian} line form.
 #'   If \code{lineG.content = 1} (\strong{default}) it corresponds to "pure" \emph{Gaussian} line form
 #'   and if \code{lineG.content = 0} it corresponds to \emph{Lorentzian} one. The value from (0,1)
 #'   (e.g. \code{lineG.content = 0.5}) represents the linear combination (for the example above
