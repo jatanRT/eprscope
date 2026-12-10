@@ -8,7 +8,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/jatanRT/eprscope/blob/v0.1.19.1/inst/CITATION)
+[`inst/CITATION`](https://github.com/jatanRT/eprscope/blob/master/inst/CITATION)
 
 Tarábek, J. (2026). eprscope: Processing and Analysis of Electron
 Paramagnetic Resonance (EPR) Data and Spectra in Chemistry (Version

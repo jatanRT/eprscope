@@ -62,7 +62,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Simulation of Isotropic EPR Spectra Consisting of Several Components</h1>
-      <small class="dont-index">Source: <a href="https://github.com/jatanRT/eprscope/blob/v0.1.19.1/R/eval_sim_EPR_iso_combo.R" class="external-link"><code>R/eval_sim_EPR_iso_combo.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/jatanRT/eprscope/blob/master/R/eval_sim_EPR_iso_combo.R" class="external-link"><code>R/eval_sim_EPR_iso_combo.R</code></a></small>
       <div class="d-none name"><code>eval_sim_EPR_iso_combo.Rd</code></div>
     </div>
 
@@ -131,7 +131,7 @@ the parameters (i.e. exactly if <code>path_to_dsc_par = NULL</code>).</p></dd>
 spectral component/element. For an individual list (radical/element), the structure below must be followed:</p><table class="table table"><tr><td><code>g.iso</code></td><td>numeric value, guess of the isotropic <em>g</em>-factor</td></tr><tr><td><code>nuclear.system</code></td><td>list, containing information about the interacting nuclei (can be also <code>NULL</code>),
 e.g. <code>list("14N", 1, 45)</code>, also nested list (like <code>list(list("1H",2,24),list("14N",1,45))</code>),
 if more than one group of equivalent nuclei is considered, can be used as well
-(for details, please refer to the <code><a href="eval_sim_EPR_iso.html">eval_sim_EPR_iso</a></code> documentation)</td></tr><tr><td><code>nat.abund</code></td><td>logical, whether the natural abundance of interacting nuclei is considered
+(for details, please refer to the <code><a href="eval_sim_EPR_iso.html">eval_sim_EPR_iso</a></code> documentation)</td></tr><tr><td><code>natur.abund</code></td><td>logical, whether the natural abundance of interacting nuclei is considered
 for the calculation (see the <code><a href="eval_sim_EPR_iso.html">eval_sim_EPR_iso</a></code> documentation)</td></tr><tr><td><code>lineG.content</code></td><td>numeric value (between <code>0</code> and <code>1</code>), referring to the content
 of Gaussian line form</td></tr><tr><td><code>lineGL.DeltaB</code></td><td>list of two values (can also contain <code>NULL</code>), corresponding
 to <em>Gaussian</em> and <em>Lorentzian</em> linewidths, respectively (see the <code><a href="eval_sim_EPR_iso.html">eval_sim_EPR_iso</a></code>

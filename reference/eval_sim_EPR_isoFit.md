@@ -633,7 +633,7 @@ tempo.test.sim.fit.b <-
 #> Maximal number of function evaluations reached
 #> 
 #> 
- Done!  ( 100  %)    elapsed time  12.538  s 
+ Done!  ( 100  %)    elapsed time  11.87  s 
 ## OUTPUTS:
 ## minimum sum of residual squares:
 tempo.test.sim.fit.b$min.rss
@@ -744,13 +744,13 @@ tempo.test.sim.fit.c <-
  EPR simulation parameters are currently being optimized by   LEVENMARQ ;  method   1   of   2 ... 
 #> 
 #> 
- Done!  ( 50  %)    elapsed time  0.838  s 
+ Done!  ( 50  %)    elapsed time  0.796  s 
 #> 
 #> 
  EPR simulation parameters are currently being optimized by   NELDERMEAD ;  method   2   of   2 ... ... 
 #> 
 #> 
- Done!  ( 100  %)    elapsed time  12.8  s 
+ Done!  ( 100  %)    elapsed time  12.34  s 
 ## OUTPUTS:
 ## best fit parameters for both procedures within a list:
 tempo.test.sim.fit.c$best.fit.params

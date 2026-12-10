@@ -80,7 +80,7 @@ eval_sim_EPR_iso_combo(
   |----|----|
   | `g.iso` | numeric value, guess of the isotropic *g*-factor |
   | `nuclear.system` | list, containing information about the interacting nuclei (can be also `NULL`), e.g. `list("14N", 1, 45)`, also nested list (like `list(list("1H",2,24),list("14N",1,45))`), if more than one group of equivalent nuclei is considered, can be used as well (for details, please refer to the [`eval_sim_EPR_iso`](https://jatanrt.github.io/eprscope/reference/eval_sim_EPR_iso.md) documentation) |
-  | `nat.abund` | logical, whether the natural abundance of interacting nuclei is considered for the calculation (see the [`eval_sim_EPR_iso`](https://jatanrt.github.io/eprscope/reference/eval_sim_EPR_iso.md) documentation) |
+  | `natur.abund` | logical, whether the natural abundance of interacting nuclei is considered for the calculation (see the [`eval_sim_EPR_iso`](https://jatanrt.github.io/eprscope/reference/eval_sim_EPR_iso.md) documentation) |
   | `lineG.content` | numeric value (between `0` and `1`), referring to the content of Gaussian line form |
   | `lineGL.DeltaB` | list of two values (can also contain `NULL`), corresponding to *Gaussian* and *Lorentzian* linewidths, respectively (see the [`eval_sim_EPR_iso`](https://jatanrt.github.io/eprscope/reference/eval_sim_EPR_iso.md) for details), e.g. `list(0.5,0.5)` or `list(0.5,NULL)` |
   | `Intensity.sim.factor` | numeric factor, multiplication of simulated intensity for better agreement with the observation/experiment |
