@@ -22,7 +22,7 @@
 #'   e.g. \code{list("14N", 1, 45)}, also nested list (like \code{list(list("1H",2,24),list("14N",1,45))}),
 #'   if more than one group of equivalent nuclei is considered, can be used as well
 #'   (for details, please refer to the \code{\link{eval_sim_EPR_iso}} documentation) \cr
-#'   \code{nat.abund} \tab logical, whether the natural abundance of interacting nuclei is considered
+#'   \code{natur.abund} \tab logical, whether the natural abundance of interacting nuclei is considered
 #'   for the calculation (see the \code{\link{eval_sim_EPR_iso}} documentation) \cr
 #'   \code{lineG.content} \tab numeric value (between \code{0} and \code{1}), referring to the content
 #'   of Gaussian line form \cr

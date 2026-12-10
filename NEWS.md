@@ -7,7 +7,8 @@
 * the input for simulation of several radical components by the `eval_sim_EPR_iso_combo`
   has been simplified, now these components are defined "radical-by-radical"
   to make it clearer as well as to be consistent with the `eval_sim_EPR_iso` 
-  and higher package versions where a more complex optimization of the EPR simulated 
+  and higher package versions where a more complex optimization 
+  (similar or updated to the `quantify_EPR_Sim_series`) of the EPR simulated 
   components/radicals is planned
   
 * small fixes and/or updates in documentation (functions, including 
