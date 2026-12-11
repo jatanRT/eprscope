@@ -541,18 +541,18 @@ aminoxyl.data <-
 tempo.test.sim.fit.a <-
   eval_sim_EPR_isoFit(data.spectr.expr = aminoxyl.data,
     nu.GHz = 9.806769,
-    lineG.content = 0.5,
+    lineG.content = 0.75,
     optim.method = "neldermead",
     nuclear.system.noA = list("14N",1),
     baseline.correct = "linear",
     optim.params.init =
-      c(2.006, # g-value
+      c(2.0056, # g-value
         4.8, # G Delta Bpp
         4.8, # L Delta Bpp
         0, # intercept (constant) lin. baseline
         0.018, # Sim. intensity multiply
         1e-6, # slope lin. baseline
-        49), # A in MHz
+        51), # A in MHz
     check.fit.plot = FALSE,
     msg.optim.progress = FALSE
   )
@@ -560,8 +560,8 @@ tempo.test.sim.fit.a <-
 ## best fit parameters and their names:
 tempo.test.sim.fit.a$best.fit.params
 #> [[1]]
-#> [1]  2.0059448e+00  5.4974114e+00  5.1862704e+00 -9.4929049e-05  1.8070618e-02
-#> [6]  2.7243216e-08  5.1351972e+01
+#> [1]  2.0054115e+00  5.5457538e+00  5.1778472e+00  1.2517240e-05  1.6096458e-02
+#> [6] -3.2940687e-09  5.2920610e+01
 #> 
 tempo.test.sim.fit.a$best.fit.par.names
 #> [1] "g_iso"                  "DeltaBG_G"              "DeltaBL_G"             
@@ -578,7 +578,7 @@ tempo.test.sim.fit.a$plot
 ## minimum sum of residual squares:
 tempo.test.sim.fit.a$min.rss
 #> [[1]]
-#> [1] 3.3805427e-07
+#> [1] 4.5708991e-08
 #> 
 #
 ## number of evaluations / iterations:
@@ -597,13 +597,27 @@ tempo.test.sim.fit.a$N.converg
 #
 ## preview of data frame including all EPR spectra:
 head(tempo.test.sim.fit.a$df)
-#>         B_G     Experiment     Simulation     Residuals Simulation_NoBasLin
-#> 1 3332.7000 -1.7738564e-06 -4.1290221e-06 2.3551657e-06       6.5629077e-09
-#> 2 3332.9005  1.2209461e-07 -4.1235480e-06 4.2456426e-06       6.5756338e-09
-#> 3 3333.1009 -1.8403788e-07 -4.1180464e-06 3.9340085e-06       6.6158641e-09
-#> 4 3333.3014 -7.1641412e-08 -4.1125720e-06 4.0409306e-06       6.6288572e-09
-#> 5 3333.5019 -1.7361444e-06 -4.1070702e-06 2.3709258e-06       6.6693576e-09
-#> 6 3333.7023 -5.1531169e-07 -4.1015956e-06 3.5862839e-06       6.6826214e-09
+#>         B_G     Experiment    Simulation      Residuals Simulation_NoBasLin
+#> 1 3332.7000 -1.7738564e-06 1.5419844e-06 -3.3158408e-06       2.8868374e-09
+#> 2 3332.9005  1.2209461e-07 1.5413368e-06 -1.4192422e-06       2.8995391e-09
+#> 3 3333.1009 -1.8403788e-07 1.5406860e-06 -1.7247238e-06       2.9090611e-09
+#> 4 3333.3014 -7.1641412e-08 1.5400384e-06 -1.6116798e-06       2.9218797e-09
+#> 5 3333.5019 -1.7361444e-06 1.5393877e-06 -3.2755321e-06       2.9315200e-09
+#> 6 3333.7023 -5.1531169e-07 1.5387403e-06 -2.0540520e-06       2.9444570e-09
+#
+## present both (best) simulated as well as experimental
+## epr spectra together by the `present_EPR_Sim_Spec()`,
+## using the same data frame
+present_EPR_Sim_Spec(
+  data.spectr.expr = tempo.test.sim.fit.a$df,
+  data.spectr.sim = tempo.test.sim.fit.a$df,
+  Intensity.expr = "Experiment",
+  Intensity.sim = "Simulation",
+  Intensity.shift.ratio = NULL
+) + plot_theme_NoY_ticks(legend.text =
+      ggplot2::element_text(size = 13)
+   )
+
 #
 ## similar EPR spectrum simulation fit with "particle swarm"
 ## optimization algorithm and `check.fit.plot = TRUE` option
@@ -633,7 +647,7 @@ tempo.test.sim.fit.b <-
 #> Maximal number of function evaluations reached
 #> 
 #> 
- Done!  ( 100  %)    elapsed time  11.87  s 
+ Done!  ( 100  %)    elapsed time  9.69  s 
 ## OUTPUTS:
 ## minimum sum of residual squares:
 tempo.test.sim.fit.b$min.rss
@@ -744,13 +758,13 @@ tempo.test.sim.fit.c <-
  EPR simulation parameters are currently being optimized by   LEVENMARQ ;  method   1   of   2 ... 
 #> 
 #> 
- Done!  ( 50  %)    elapsed time  0.796  s 
+ Done!  ( 50  %)    elapsed time  0.625  s 
 #> 
 #> 
  EPR simulation parameters are currently being optimized by   NELDERMEAD ;  method   2   of   2 ... ... 
 #> 
 #> 
- Done!  ( 100  %)    elapsed time  12.34  s 
+ Done!  ( 100  %)    elapsed time  10.238  s 
 ## OUTPUTS:
 ## best fit parameters for both procedures within a list:
 tempo.test.sim.fit.c$best.fit.params

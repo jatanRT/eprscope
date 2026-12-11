@@ -55,8 +55,8 @@ DT::datatable(isotopes_ds,
 
 ### Solvent Properties
 
-When performing EPR experiments, especially the **X-band continuous wave
-(CW) spectroscopy in solution**, solvent plays an important role.
+While performing EPR experiments, especially the **X-band continuous
+wave (CW) spectroscopy in solution**, solvent plays an important role.
 Namely, prior to measurement one has to decide which type of cell will
 be applied depending on solvent polarity. For polar solvents, such as
 acetonitrile or dimethyl sulfoxide, either capillary (with \\i.d. \leq

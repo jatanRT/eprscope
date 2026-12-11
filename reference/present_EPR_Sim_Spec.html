@@ -114,7 +114,8 @@
 <dd><p>Data frame object related to experimental spectrum, including the magnetic flux
 density (in <code>mT</code> or <code>G</code>) column, which can be labeled as <code>B_mT</code>
 in mT (or <code>B_G</code> in gauss), and the intensity column such as <code>dIepr_over_dB</code>, where
-the <code>index</code> column can be included as well.</p></dd>
+the <code>index</code> column can be included as well. The same object (data frame) can be used for both
+<code>data.spectr.sim</code> and <code>data.spectr.expr</code> if all required variables/columns are present.</p></dd>
 
 
 <dt id="arg-data-spectr-sim">data.spectr.sim<a class="anchor" aria-label="anchor" href="#arg-data-spectr-sim"></a></dt>
@@ -122,7 +123,9 @@ the <code>index</code> column can be included as well.</p></dd>
 density (in <code>mT</code> or <code>G</code>) column, which can be labeled as <code>Bsim_mT</code>
 in mT (or <code>Bsim_G</code> in gauss), and the intensity column such as <code>dIeprSim_over_dB</code>.
 These column names are acquired automatically if function like the <code><a href="readEPR_Sim_Spec.html">readEPR_Sim_Spec</a></code>
-or the <code><a href="eval_sim_EPR_iso.html">eval_sim_EPR_iso</a></code> is used to get the simulated spectrum data in ASCII.</p></dd>
+or the <code><a href="eval_sim_EPR_iso.html">eval_sim_EPR_iso</a></code> is used to get the simulated spectrum data in ASCII.
+The same object (data frame) can be used for both
+<code>data.spectr.sim</code> and <code>data.spectr.expr</code> if all required variables/columns are present.</p></dd>
 
 
 <dt id="arg-b-unit">B.unit<a class="anchor" aria-label="anchor" href="#arg-b-unit"></a></dt>

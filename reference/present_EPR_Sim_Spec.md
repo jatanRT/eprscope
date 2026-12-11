@@ -40,7 +40,9 @@ present_EPR_Sim_Spec(
   Data frame object related to experimental spectrum, including the
   magnetic flux density (in `mT` or `G`) column, which can be labeled as
   `B_mT` in mT (or `B_G` in gauss), and the intensity column such as
-  `dIepr_over_dB`, where the `index` column can be included as well.
+  `dIepr_over_dB`, where the `index` column can be included as well. The
+  same object (data frame) can be used for both `data.spectr.sim` and
+  `data.spectr.expr` if all required variables/columns are present.
 
 - data.spectr.sim:
 
@@ -52,7 +54,9 @@ present_EPR_Sim_Spec(
   [`readEPR_Sim_Spec`](https://jatanrt.github.io/eprscope/reference/readEPR_Sim_Spec.md)
   or the
   [`eval_sim_EPR_iso`](https://jatanrt.github.io/eprscope/reference/eval_sim_EPR_iso.md)
-  is used to get the simulated spectrum data in ASCII.
+  is used to get the simulated spectrum data in ASCII. The same object
+  (data frame) can be used for both `data.spectr.sim` and
+  `data.spectr.expr` if all required variables/columns are present.
 
 - B.unit:
 

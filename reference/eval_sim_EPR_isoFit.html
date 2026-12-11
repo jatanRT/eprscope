@@ -472,18 +472,18 @@ like <code>eval.optim.progress = TRUE</code> (which is <code>FALSE</code> by <st
 <span class="r-in"><span><span class="va">tempo.test.sim.fit.a</span> <span class="op">&lt;-</span></span></span>
 <span class="r-in"><span>  <span class="fu">eval_sim_EPR_isoFit</span><span class="op">(</span>data.spectr.expr <span class="op">=</span> <span class="va">aminoxyl.data</span>,</span></span>
 <span class="r-in"><span>    nu.GHz <span class="op">=</span> <span class="fl">9.806769</span>,</span></span>
-<span class="r-in"><span>    lineG.content <span class="op">=</span> <span class="fl">0.5</span>,</span></span>
+<span class="r-in"><span>    lineG.content <span class="op">=</span> <span class="fl">0.75</span>,</span></span>
 <span class="r-in"><span>    optim.method <span class="op">=</span> <span class="st">"neldermead"</span>,</span></span>
 <span class="r-in"><span>    nuclear.system.noA <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"14N"</span>,<span class="fl">1</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>    baseline.correct <span class="op">=</span> <span class="st">"linear"</span>,</span></span>
 <span class="r-in"><span>    optim.params.init <span class="op">=</span></span></span>
-<span class="r-in"><span>      <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2.006</span>, <span class="co"># g-value</span></span></span>
+<span class="r-in"><span>      <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2.0056</span>, <span class="co"># g-value</span></span></span>
 <span class="r-in"><span>        <span class="fl">4.8</span>, <span class="co"># G Delta Bpp</span></span></span>
 <span class="r-in"><span>        <span class="fl">4.8</span>, <span class="co"># L Delta Bpp</span></span></span>
 <span class="r-in"><span>        <span class="fl">0</span>, <span class="co"># intercept (constant) lin. baseline</span></span></span>
 <span class="r-in"><span>        <span class="fl">0.018</span>, <span class="co"># Sim. intensity multiply</span></span></span>
 <span class="r-in"><span>        <span class="fl">1e-6</span>, <span class="co"># slope lin. baseline</span></span></span>
-<span class="r-in"><span>        <span class="fl">49</span><span class="op">)</span>, <span class="co"># A in MHz</span></span></span>
+<span class="r-in"><span>        <span class="fl">51</span><span class="op">)</span>, <span class="co"># A in MHz</span></span></span>
 <span class="r-in"><span>    check.fit.plot <span class="op">=</span> <span class="cn">FALSE</span>,</span></span>
 <span class="r-in"><span>    msg.optim.progress <span class="op">=</span> <span class="cn">FALSE</span></span></span>
 <span class="r-in"><span>  <span class="op">)</span></span></span>
@@ -491,8 +491,8 @@ like <code>eval.optim.progress = TRUE</code> (which is <code>FALSE</code> by <st
 <span class="r-in"><span><span class="co">## best fit parameters and their names:</span></span></span>
 <span class="r-in"><span><span class="va">tempo.test.sim.fit.a</span><span class="op">$</span><span class="va">best.fit.params</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [[1]]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1]  2.0059448e+00  5.4974114e+00  5.1862704e+00 -9.4929049e-05  1.8070618e-02</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [6]  2.7243216e-08  5.1351972e+01</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1]  2.0054115e+00  5.5457538e+00  5.1778472e+00  1.2517240e-05  1.6096458e-02</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [6] -3.2940687e-09  5.2920610e+01</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span><span class="va">tempo.test.sim.fit.a</span><span class="op">$</span><span class="va">best.fit.par.names</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "g_iso"                  "DeltaBG_G"              "DeltaBL_G"             </span>
@@ -509,7 +509,7 @@ like <code>eval.optim.progress = TRUE</code> (which is <code>FALSE</code> by <st
 <span class="r-in"><span><span class="co">## minimum sum of residual squares:</span></span></span>
 <span class="r-in"><span><span class="va">tempo.test.sim.fit.a</span><span class="op">$</span><span class="va">min.rss</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [[1]]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 3.3805427e-07</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 4.5708991e-08</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span><span class="co">#</span></span></span>
 <span class="r-in"><span><span class="co">## number of evaluations / iterations:</span></span></span>
@@ -528,13 +528,27 @@ like <code>eval.optim.progress = TRUE</code> (which is <code>FALSE</code> by <st
 <span class="r-in"><span><span class="co">#</span></span></span>
 <span class="r-in"><span><span class="co">## preview of data frame including all EPR spectra:</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">tempo.test.sim.fit.a</span><span class="op">$</span><span class="va">df</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         B_G     Experiment     Simulation     Residuals Simulation_NoBasLin</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 3332.7000 -1.7738564e-06 -4.1290221e-06 2.3551657e-06       6.5629077e-09</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 3332.9005  1.2209461e-07 -4.1235480e-06 4.2456426e-06       6.5756338e-09</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 3333.1009 -1.8403788e-07 -4.1180464e-06 3.9340085e-06       6.6158641e-09</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 3333.3014 -7.1641412e-08 -4.1125720e-06 4.0409306e-06       6.6288572e-09</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5 3333.5019 -1.7361444e-06 -4.1070702e-06 2.3709258e-06       6.6693576e-09</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6 3333.7023 -5.1531169e-07 -4.1015956e-06 3.5862839e-06       6.6826214e-09</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         B_G     Experiment    Simulation      Residuals Simulation_NoBasLin</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 3332.7000 -1.7738564e-06 1.5419844e-06 -3.3158408e-06       2.8868374e-09</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 3332.9005  1.2209461e-07 1.5413368e-06 -1.4192422e-06       2.8995391e-09</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 3333.1009 -1.8403788e-07 1.5406860e-06 -1.7247238e-06       2.9090611e-09</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 3333.3014 -7.1641412e-08 1.5400384e-06 -1.6116798e-06       2.9218797e-09</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 3333.5019 -1.7361444e-06 1.5393877e-06 -3.2755321e-06       2.9315200e-09</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6 3333.7023 -5.1531169e-07 1.5387403e-06 -2.0540520e-06       2.9444570e-09</span>
+<span class="r-in"><span><span class="co">#</span></span></span>
+<span class="r-in"><span><span class="co">## present both (best) simulated as well as experimental</span></span></span>
+<span class="r-in"><span><span class="co">## epr spectra together by the `present_EPR_Sim_Spec()`,</span></span></span>
+<span class="r-in"><span><span class="co">## using the same data frame</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="present_EPR_Sim_Spec.html">present_EPR_Sim_Spec</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span>  data.spectr.expr <span class="op">=</span> <span class="va">tempo.test.sim.fit.a</span><span class="op">$</span><span class="va">df</span>,</span></span>
+<span class="r-in"><span>  data.spectr.sim <span class="op">=</span> <span class="va">tempo.test.sim.fit.a</span><span class="op">$</span><span class="va">df</span>,</span></span>
+<span class="r-in"><span>  Intensity.expr <span class="op">=</span> <span class="st">"Experiment"</span>,</span></span>
+<span class="r-in"><span>  Intensity.sim <span class="op">=</span> <span class="st">"Simulation"</span>,</span></span>
+<span class="r-in"><span>  Intensity.shift.ratio <span class="op">=</span> <span class="cn">NULL</span></span></span>
+<span class="r-in"><span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="plot_theme_NoY_ticks.html">plot_theme_NoY_ticks</a></span><span class="op">(</span>legend.text <span class="op">=</span></span></span>
+<span class="r-in"><span>      <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_text</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">13</span><span class="op">)</span></span></span>
+<span class="r-in"><span>   <span class="op">)</span></span></span>
+<span class="r-plt img"><img src="eval_sim_EPR_isoFit-2.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="co">#</span></span></span>
 <span class="r-in"><span><span class="co">## similar EPR spectrum simulation fit with "particle swarm"</span></span></span>
 <span class="r-in"><span><span class="co">## optimization algorithm and `check.fit.plot = TRUE` option</span></span></span>
@@ -564,7 +578,7 @@ like <code>eval.optim.progress = TRUE</code> (which is <code>FALSE</code> by <st
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Maximal number of function evaluations reached</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 
- Done!  ( 100  %)    elapsed time  11.87  s </span>
+ Done!  ( 100  %)    elapsed time  9.69  s </span>
 <span class="r-in"><span><span class="co">## OUTPUTS:</span></span></span>
 <span class="r-in"><span><span class="co">## minimum sum of residual squares:</span></span></span>
 <span class="r-in"><span><span class="va">tempo.test.sim.fit.b</span><span class="op">$</span><span class="va">min.rss</span></span></span>
@@ -601,7 +615,7 @@ like <code>eval.optim.progress = TRUE</code> (which is <code>FALSE</code> by <st
 <span class="r-in"><span><span class="co">## visualization of the previous matrix:</span></span></span>
 <span class="r-in"><span><span class="va">tempo.test.sim.fit.b</span><span class="op">$</span><span class="fu">cor.df</span><span class="op">(</span><span class="op">)</span> <span class="op"><a href="pipe.html">%&gt;%</a></span></span></span>
 <span class="r-in"><span>  <span class="fu">corrplot</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/corrplot/man/corrplot.html" class="external-link">corrplot</a></span><span class="op">(</span>addCoef.col <span class="op">=</span> <span class="st">"#c2c2c2"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="eval_sim_EPR_isoFit-2.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="eval_sim_EPR_isoFit-3.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="co">#</span></span></span>
 <span class="r-in"><span><span class="co">## quick simulation check by plotting the both</span></span></span>
 <span class="r-in"><span><span class="co">## simulated and the experimental EPR spectra</span></span></span>
@@ -609,13 +623,13 @@ like <code>eval.optim.progress = TRUE</code> (which is <code>FALSE</code> by <st
 <span class="r-in"><span><span class="co">## and the residuals (differences between the</span></span></span>
 <span class="r-in"><span><span class="co">## experiment and the best fit)</span></span></span>
 <span class="r-in"><span><span class="va">tempo.test.sim.fit.b</span><span class="op">$</span><span class="va">plot</span></span></span>
-<span class="r-plt img"><img src="eval_sim_EPR_isoFit-3.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="eval_sim_EPR_isoFit-4.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="co">#</span></span></span>
 <span class="r-in"><span><span class="co">## simple residual density plot</span></span></span>
 <span class="r-in"><span><span class="co">## together with characteristic measures for residuals</span></span></span>
 <span class="r-in"><span><span class="co">## (in the named vector form)</span></span></span>
 <span class="r-in"><span><span class="va">tempo.test.sim.fit.b</span><span class="op">$</span><span class="va">ra</span><span class="op">$</span><span class="va">plot.histDens</span></span></span>
-<span class="r-plt img"><img src="eval_sim_EPR_isoFit-4.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="eval_sim_EPR_isoFit-5.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="va">tempo.test.sim.fit.b</span><span class="op">$</span><span class="va">ra</span><span class="op">$</span><span class="va">measures</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>            bias          median             mad              sd kurtosis.excess </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   4.8951818e-08  -8.2322720e-08   1.7489021e-06   3.1966667e-06   1.0946607e+01 </span>
@@ -640,7 +654,7 @@ like <code>eval.optim.progress = TRUE</code> (which is <code>FALSE</code> by <st
 <span class="r-in"><span><span class="co">## distribution of residuals and confidence level 99%</span></span></span>
 <span class="r-in"><span><span class="co">## (default: 95%/0.95)</span></span></span>
 <span class="r-in"><span><span class="va">tempo.test.sim.fit.b</span><span class="op">$</span><span class="va">ra</span><span class="op">$</span><span class="fu">plot.rqq</span><span class="op">(</span>confidence <span class="op">=</span> <span class="fl">0.99</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="eval_sim_EPR_isoFit-5.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="eval_sim_EPR_isoFit-6.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="co">#</span></span></span>
 <span class="r-in"><span><span class="co">## residual &amp; Q-Q plots for the proposed Student's</span></span></span>
 <span class="r-in"><span><span class="co">## distribution of residuals with degrees of freedom</span></span></span>
@@ -649,7 +663,7 @@ like <code>eval.optim.progress = TRUE</code> (which is <code>FALSE</code> by <st
 <span class="r-in"><span>  residuals.distro <span class="op">=</span> <span class="st">"t"</span>,</span></span>
 <span class="r-in"><span>  df <span class="op">=</span> <span class="fl">2.2</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="eval_sim_EPR_isoFit-6.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="eval_sim_EPR_isoFit-7.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="co">#</span></span></span>
 <span class="r-in"><span><span class="co">## fitting of the aminoxyl EPR spectrum</span></span></span>
 <span class="r-in"><span><span class="co">## by the combination of the 1. "Levenberg-Marquardt"</span></span></span>
@@ -675,13 +689,13 @@ like <code>eval.optim.progress = TRUE</code> (which is <code>FALSE</code> by <st
  EPR simulation parameters are currently being optimized by   LEVENMARQ ;  method   1   of   2 ... </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 
- Done!  ( 50  %)    elapsed time  0.796  s </span>
+ Done!  ( 50  %)    elapsed time  0.625  s </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 
  EPR simulation parameters are currently being optimized by   NELDERMEAD ;  method   2   of   2 ... ... </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 
- Done!  ( 100  %)    elapsed time  12.34  s </span>
+ Done!  ( 100  %)    elapsed time  10.238  s </span>
 <span class="r-in"><span><span class="co">## OUTPUTS:</span></span></span>
 <span class="r-in"><span><span class="co">## best fit parameters for both procedures within a list:</span></span></span>
 <span class="r-in"><span><span class="va">tempo.test.sim.fit.c</span><span class="op">$</span><span class="va">best.fit.params</span></span></span>
