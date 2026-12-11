@@ -25,13 +25,16 @@ present_EPR_Sim_Spec(
 \item{data.spectr.expr}{Data frame object related to experimental spectrum, including the magnetic flux
 density (in \code{mT} or \code{G}) column, which can be labeled as \code{B_mT}
 in mT (or \code{B_G} in gauss), and the intensity column such as \code{dIepr_over_dB}, where
-the \code{index} column can be included as well.}
+the \code{index} column can be included as well. The same object (data frame) can be used for both
+\code{data.spectr.sim} and \code{data.spectr.expr} if all required variables/columns are present.}
 
 \item{data.spectr.sim}{Data frame object related to experimental spectrum including the magnetic flux
 density (in \code{mT} or \code{G}) column, which can be labeled as \code{Bsim_mT}
 in mT (or \code{Bsim_G} in gauss), and the intensity column such as \code{dIeprSim_over_dB}.
 These column names are acquired automatically if function like the \code{\link{readEPR_Sim_Spec}}
-or the \code{\link{eval_sim_EPR_iso}} is used to get the simulated spectrum data in ASCII.}
+or the \code{\link{eval_sim_EPR_iso}} is used to get the simulated spectrum data in ASCII.
+The same object (data frame) can be used for both
+\code{data.spectr.sim} and \code{data.spectr.expr} if all required variables/columns are present.}
 
 \item{B.unit}{Character string, pointing to unit of magnetic flux density (coming from the original
 datasets) which is to be presented on \eqn{B}-axis of the EPR spectrum.

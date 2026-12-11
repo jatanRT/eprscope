@@ -286,18 +286,18 @@
 #' tempo.test.sim.fit.a <-
 #'   eval_sim_EPR_isoFit(data.spectr.expr = aminoxyl.data,
 #'     nu.GHz = 9.806769,
-#'     lineG.content = 0.5,
+#'     lineG.content = 0.75,
 #'     optim.method = "neldermead",
 #'     nuclear.system.noA = list("14N",1),
 #'     baseline.correct = "linear",
 #'     optim.params.init =
-#'       c(2.006, # g-value
+#'       c(2.0056, # g-value
 #'         4.8, # G Delta Bpp
 #'         4.8, # L Delta Bpp
 #'         0, # intercept (constant) lin. baseline
 #'         0.018, # Sim. intensity multiply
 #'         1e-6, # slope lin. baseline
-#'         49), # A in MHz
+#'         51), # A in MHz
 #'     check.fit.plot = FALSE,
 #'     msg.optim.progress = FALSE
 #'   )
@@ -325,6 +325,19 @@
 #' #
 #' ## preview of data frame including all EPR spectra:
 #' head(tempo.test.sim.fit.a$df)
+#' #
+#' ## present both (best) simulated as well as experimental
+#' ## epr spectra together by the `present_EPR_Sim_Spec()`,
+#' ## using the same data frame
+#' present_EPR_Sim_Spec(
+#'   data.spectr.expr = tempo.test.sim.fit.a$df,
+#'   data.spectr.sim = tempo.test.sim.fit.a$df,
+#'   Intensity.expr = "Experiment",
+#'   Intensity.sim = "Simulation",
+#'   Intensity.shift.ratio = NULL
+#' ) + plot_theme_NoY_ticks(legend.text =
+#'       ggplot2::element_text(size = 13)
+#'    )
 #' #
 #' ## similar EPR spectrum simulation fit with "particle swarm"
 #' ## optimization algorithm and `check.fit.plot = TRUE` option

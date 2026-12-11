@@ -20,12 +20,15 @@
 #' @param data.spectr.expr Data frame object related to experimental spectrum, including the magnetic flux
 #'   density (in \code{mT} or \code{G}) column, which can be labeled as \code{B_mT}
 #'   in mT (or \code{B_G} in gauss), and the intensity column such as \code{dIepr_over_dB}, where
-#'   the \code{index} column can be included as well.
+#'   the \code{index} column can be included as well. The same object (data frame) can be used for both
+#'   \code{data.spectr.sim} and \code{data.spectr.expr} if all required variables/columns are present.
 #' @param data.spectr.sim Data frame object related to experimental spectrum including the magnetic flux
 #'   density (in \code{mT} or \code{G}) column, which can be labeled as \code{Bsim_mT}
 #'   in mT (or \code{Bsim_G} in gauss), and the intensity column such as \code{dIeprSim_over_dB}.
 #'   These column names are acquired automatically if function like the \code{\link{readEPR_Sim_Spec}}
 #'   or the \code{\link{eval_sim_EPR_iso}} is used to get the simulated spectrum data in ASCII.
+#'   The same object (data frame) can be used for both
+#'   \code{data.spectr.sim} and \code{data.spectr.expr} if all required variables/columns are present.
 #' @param B.unit Character string, pointing to unit of magnetic flux density (coming from the original
 #'   datasets) which is to be presented on \eqn{B}-axis of the EPR spectrum.
 #'   Strings like \code{"G"} (`Gauss`) (\strong{default}) or \code{"mT"} (`millitesla`) can be used.
@@ -253,15 +256,26 @@ present_EPR_Sim_Spec <- function(data.spectr.expr,
   B <- NULL
   . <- NULL
   #
-  # condition, having equal number of points/observations:
-  if (nrow(data.spectr.expr) != nrow(data.spectr.sim)) {
-    stop(" Experimental and simulated spectrum differ in number of points !!\n
+  ## condition for data frame(s), whether they are different
+  ## or can be defined by same df
+  if (identical(data.spectr.expr, data.spectr.sim)) {
+    #
+    ## Use one of the data frames
+    both.spectr.data <- data.spectr.expr
+    #
+  } else {
+    #
+    # condition, having equal number of points/observations:
+    if (nrow(data.spectr.expr) != nrow(data.spectr.sim)) {
+      stop(" Experimental and simulated spectrum differ in number of points !!\n
          Please, provide the same resolution/number of points for both spectra !! ")
+    } else {
+      #
+      ## Join both tables/data frames
+      both.spectr.data <-
+        dplyr::bind_cols(data.spectr.expr,data.spectr.sim)
+    }
   }
-  #
-  ## Join both tables/data frames
-  both.spectr.data <- dplyr::bind_cols(data.spectr.expr,
-                                       data.spectr.sim)
   #
   ## Differences in intensity extremes:
   diff_Intens_expr <-
@@ -318,9 +332,19 @@ present_EPR_Sim_Spec <- function(data.spectr.expr,
   }
   #
   ## Shift the B of the simulated spectrum (B/g-factor
-  ## can be slightly shifted in MATLAB output)
-  both.spectr.data[[paste0("Bsim_", B.unit)]] <-
-    both.spectr.data[[paste0("Bsim_", B.unit)]] + B.shift
+  ## can be slightly shifted in MATLAB output),
+  ## first of all check if the "Bsim_..." column/variable
+  ## is already present
+  if (isFALSE(any(grepl("Bsim",names(both.spectr.data))))) {
+    both.spectr.data[[paste0("Bsim_", B.unit)]] <-
+      both.spectr.data[[paste0("B_", B.unit)]]
+    #
+    both.spectr.data[[paste0("Bsim_", B.unit)]] <-
+      both.spectr.data[[paste0("Bsim_", B.unit)]] + B.shift
+  } else {
+    both.spectr.data[[paste0("Bsim_", B.unit)]] <-
+      both.spectr.data[[paste0("Bsim_", B.unit)]] + B.shift
+  }
   #
   ## New data frame with both spectra
   ## (select only required columns/variables)
