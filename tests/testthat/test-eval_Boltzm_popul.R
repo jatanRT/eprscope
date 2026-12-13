@@ -5,7 +5,7 @@
 ## (conformers of diclofenac analyzed by semiempirical XTB)
 # https://www.faccts.de/docs/orca/6.1/tutorials/prop/goat.html
 ## table was copied and generated as a string vector using
-## a `{datapasta}` R 📦
+## a `{datapasta}` R 📦 https://milesmcbain.github.io/datapasta/
 table.vec <- c(
   "Conformer     Energy(kcal/mol)     Degen   %total   %cumul",
   "0     0.000          1      75.54      75.54",

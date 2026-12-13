@@ -7,7 +7,7 @@
 convert_B(B.val, B.unit, B.2unit)
 }
 \arguments{
-\item{B.val}{Numeric value/vector, corresponding to input value(s) of magnetic flux density.}
+\item{B.val}{Numeric value/vector (in \code{B.unit}), corresponding to input value(s) of magnetic flux density.}
 
 \item{B.unit}{Character string, referring to input magnetic flux density units.
 Usually \code{T}, \code{mT} or \code{G} are used.}
