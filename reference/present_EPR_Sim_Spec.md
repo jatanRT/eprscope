@@ -46,8 +46,8 @@ present_EPR_Sim_Spec(
 
 - data.spectr.sim:
 
-  Data frame object related to experimental spectrum including the
-  magnetic flux density (in `mT` or `G`) column, which can be labeled as
+  Data frame object related to simulated spectrum including the magnetic
+  flux density (in `mT` or `G`) column, which can be labeled as
   `Bsim_mT` in mT (or `Bsim_G` in gauss), and the intensity column such
   as `dIeprSim_over_dB`. These column names are acquired automatically
   if function like the

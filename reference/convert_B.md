@@ -13,8 +13,8 @@ convert_B(B.val, B.unit, B.2unit)
 
 - B.val:
 
-  Numeric value/vector, corresponding to input value(s) of magnetic flux
-  density.
+  Numeric value/vector (in `B.unit`), corresponding to input value(s) of
+  magnetic flux density.
 
 - B.unit:
 
