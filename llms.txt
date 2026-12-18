@@ -262,9 +262,10 @@ simulation.iso <-
     B.unit = "G",
     nuclear.system = list(
       list("1H", 3, 5.09), # 3 x A(1H) = 5.09 MHz
-      list("1H", 6, 17.67) # 6 x A(1H) = 17.67 MHz
+      list("1H", 6, 17.66) # 6 x A(1H) = 17.66 MHz
     ),
-    lineGL.DeltaB = list(0.24, NULL) # linewidth in G (only Gaussian)
+    lineG.content = 0.16, # Gaussian-line content
+    lineGL.DeltaB = list(0.25, 0.29) # linewidths in G 
   )
 #
 # simulated spectrum preview, in the region from 3470 G to 3522 G

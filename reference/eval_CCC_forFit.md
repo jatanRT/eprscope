@@ -267,7 +267,7 @@ sim.fit.tmpd.spec <- eval_sim_EPR_isoFit(
  EPR simulation parameters are currently being optimized by   NELDERMEAD ;  method   1   of   1 ... 
 #> 
 #> 
- Done!  ( 100  %)    elapsed time  6.419  s 
+ Done!  ( 100  %)    elapsed time  5.492  s 
 #
 ## EPR spectra comparison
 sim.fit.tmpd.spec$plot

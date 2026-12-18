@@ -181,7 +181,7 @@ triarylam.decay.series.dta.path <-
   load_data_example(file =
     "Triarylamine_radCat_decay_series.DTA")
 #
-## loading the kinetics:
+## loading the kinetics
 triarylam.decay.series.data <-
   readEPR_Exp_Specs_kin(
     path_to_file = triarylam.decay.series.dta.path
@@ -224,11 +224,11 @@ tmpd.se.cv.b.dat <-
   time.delta.slice = 18, # 18 seconds
   origin = "winepr"
   )
-#> Warning: Sensitivity factor or Q-Value WAS NOT DEFINED !!
+#> Warning: Sensitivity factor or Q-Value WAS NOT DEFINED !
 #> 
 #>               It is automatically switched to `1`, unless you define
 #> 
-#>               the `qValue` argument !! 
+#>               the `qValue` argument ! 
 #
 ## data preview
 head(tmpd.se.cv.b.dat$df)

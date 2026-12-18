@@ -25,7 +25,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">eprscope</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.19.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.19.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -57,6 +57,18 @@
       <small>Source: <a href="https://github.com/jatanRT/eprscope/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.1.19.2" id="eprscope-01192">eprscope 0.1.19.2<a class="anchor" aria-label="anchor" href="#eprscope-01192"></a></h2>
+<div class="section level3">
+<h3 id="id_2026-0-1-19-2">2026-12-18<a class="anchor" aria-label="anchor" href="#id_2026-0-1-19-2"></a></h3>
+<div class="section level4">
+<h4 id="bug-fixescritical-updates-0-1-19-2">Bug Fixes/Critical Updates<a class="anchor" aria-label="anchor" href="#bug-fixescritical-updates-0-1-19-2"></a></h4>
+<ul><li><p>in <code>present_EPR_Sim_Spec</code> added option to use the same data frame/table object for both experimental as well as simulated EPR spectrum, if they are specified by different columns/variables (within the same data frame),and therefore it threw an error, while the same object used for the <code>data.spectr.expr</code> and <code>data.spectr.sim</code> arguments</p></li>
+<li><p>small fixes and/or updates in documentation (functions, including Examples + vignettes) + code cleaning + tests updated (<code>eval_nu_ENDOR</code> + <code>quantify_EPR_Abs</code>)</p></li>
+<li><p>fixed bug in <code>quantify_EPR_Abs</code> function where the temperature input argument (either in <code>instrum.params</code> or by <code>Temp.K</code>) was not correctly specified + it also required to fix the <code>readEPR_params_slct_quant</code> function, accordingly + several other small fixes/updates and code cleaning in the <code>quantify_EPR_Abs</code> + tests added</p></li>
+</ul></div>
+</div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.19.1" id="eprscope-01191">eprscope 0.1.19.1<a class="anchor" aria-label="anchor" href="#eprscope-01191"></a></h2>
 <div class="section level3">

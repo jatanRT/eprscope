@@ -48,7 +48,7 @@
 
     <a class="navbar-brand me-2" href="index.html">eprscope</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.19.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.19.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -219,9 +219,10 @@
 <span>    B.unit <span class="op">=</span> <span class="st">"G"</span>,</span>
 <span>    nuclear.system <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>      <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"1H"</span>, <span class="fl">3</span>, <span class="fl">5.09</span><span class="op">)</span>, <span class="co"># 3 x A(1H) = 5.09 MHz</span></span>
-<span>      <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"1H"</span>, <span class="fl">6</span>, <span class="fl">17.67</span><span class="op">)</span> <span class="co"># 6 x A(1H) = 17.67 MHz</span></span>
+<span>      <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"1H"</span>, <span class="fl">6</span>, <span class="fl">17.66</span><span class="op">)</span> <span class="co"># 6 x A(1H) = 17.66 MHz</span></span>
 <span>    <span class="op">)</span>,</span>
-<span>    lineGL.DeltaB <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="fl">0.24</span>, <span class="cn">NULL</span><span class="op">)</span> <span class="co"># linewidth in G (only Gaussian)</span></span>
+<span>    lineG.content <span class="op">=</span> <span class="fl">0.16</span>, <span class="co"># Gaussian-line content</span></span>
+<span>    lineGL.DeltaB <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="fl">0.25</span>, <span class="fl">0.29</span><span class="op">)</span> <span class="co"># linewidths in G </span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="co">#</span></span>
 <span><span class="co"># simulated spectrum preview, in the region from 3470 G to 3522 G</span></span>
