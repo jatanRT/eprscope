@@ -9,7 +9,9 @@
 #'   Estimate the number (or concentration) of "spins"/radicals/paramagnetic species using the absolute
 #'   quantitative method by sigmoid integral as well as by the instrumental parameters without the need
 #'   for a standard sample with known concentration/amount of radicals/"spins". \strong{The calculation assumes
-#'   that the sample height middle point, within an EPR tube, matches the cavity/resonator center}.
+#'   that the EPR probehead/cavity is calibrated and the sample height middle point, within an EPR tube,
+#'   coincides with the probehead/cavity center}. In addition, the EPR tube/cell, applied for the quantitative analysis,
+#'   must possess a well defined/standardized geometry.
 #'
 #'
 #' @details
@@ -83,6 +85,8 @@
 #'   Corrections to ESR Saturation Data.” \emph{J. Magn. Reson.} (1969), \strong{25}(1), 205–210, ISSN 0022-2364,
 #'   \url{https://doi.org/10.1016/0022-2364(77)90133-0}.
 #'
+#'   Bruker Biospin GmbH (2010). \emph{Number of Spins Calculation (Usage Notes)}. Bruker BioSpin Manual Version 05/10.
+#'
 #'
 #' @param integ.sigmoid.max Numeric value or vector of the entire EPR spectrum sigmoid integral.
 #' @param instrum.params Named numeric vector, containing instrumental parameters required
@@ -118,8 +122,6 @@
 #'   usually provided by the probehead manufacturer.
 #' @param fn.B1.Bm.fit.y Numeric vector (coefficients) of the polynomial degree from 5 to 12.
 #'   Coefficients for the standard Bruker rectangular cavity are set as \strong{default}.
-#' @param fn.B1.Bm.fit.y.max Numeric value, corresponding to maximum value of the polynomial fit.
-#'   Value for the standard Bruker rectangular cavity is set as \strong{default}.
 #' @param Norm.const Numeric value, corresponding to normalization constant (see
 #'   \code{\link{quantify_EPR_Norm_const}}). \strong{Default}: \code{Norm.const = NULL} in case
 #'   if the EPR spectrum was normalized by such constant either during the measurement or processing.
@@ -134,37 +136,78 @@
 #'
 #' @return List of the following quantities:
 #'   \describe{
-#'   \item{N.cm}{Number of spins per effective centimeter. It is defined
+#'   \item{N.per.cm}{Number of spins per effective centimeter. It is defined
 #'     as the cm around the maximum, \eqn{\pm 5\,\text{mm}}, of the intensity
 #'     distribution curve/polynomial fit within the cavity \eqn{f(B_1,B_{\text{m}})} from
 #'     the equation shown in \code{Details}.}
-#'    \item{N.cm3}{Number of spins per \eqn{\text{cm}^3}.}
-#'    \item{c.M}{Concentration of spins/radicals in \eqn{\text{mol}\,\text{dm}^{-3}}.}
+#'    \item{N.per.cm3}{Number of spins per \eqn{\text{cm}^3}.}
+#'    \item{cM}{Concentration of spins/radicals in \eqn{\text{mol}\,\text{dm}^{-3}}.}
+#'    \item{Vcm3}{Volume of measured sample and related to active probehead/cavity
+#'    length in \eqn{\text{cm}^3}.}
+#'    \item{TK}{Sample temperature in Kelvin.}
 #'   }
 #'
 #'
 #' @examples
-#' \dontrun{
-#' ## quantitative analysis (determining the
-#' ## radical concentration `c.M`) of a sample measured
-#' ## at different temperatures
-#' ## all data summarized in `data.tidy.integ`
-#' data.quant <- mapply(function(x,y)
-#'   {quantify_EPR_Abs(x,
-#'     instrum.params = c(PmW = 2.518,
-#'                        BmmT = 5.4e-02,
-#'                        TK = NULL, ## 298 K
-#'                        mwGHz = 9.530265),
-#'     path_to_dsc_par = NULL,
-#'     origin = NULL,
-#'     tube.sample.id.mm = 2.86,
-#'     fill.sample.h.mm = 23,
-#'     Temp.K = y)$c.M
-#'     },
-#'   data.tidy.integ$Area,
-#'   data.tidy.integ$Temperature_K
+#' ## verdazyl radical decay during reaction
+#' ## with CuCl2 in dimethoxyethane
+#' verdazyl.decay.df <-
+#'   data.frame(
+#'     time_s = c(8,28,49,70,91,112,133,154,
+#'                174,195,216,237,258,279,
+#'                300,321,342,363,383,404,
+#'                425,446,467,488),
+#'     # normalized double integrals:
+#'     norm_double_integs =
+#'       c(2.459325,2.421469,2.369073,2.311014,
+#'         2.246392,2.171890,2.135926,2.069248,
+#'         2.007348,1.968902,1.918663,1.877009,
+#'         1.842602,1.818965,1.792110,1.765804,
+#'         1.754569,1.727404,1.710809,1.705557,
+#'         1.691159,1.680079,1.666188,1.669403)
 #'   )
-#' }
+#' #
+#' ## quantify normalized double integrals
+#' quantification <-
+#'   quantify_EPR_Abs(
+#'     integ.sigmoid.max =
+#'       verdazyl.decay.df$norm_double_integs,
+#'       instrum.params = c(
+#'         PmW = 2.518,
+#'         BmmT = 0.075,
+#'         TK = 298,
+#'         mwGHz = 9.522815
+#'       ),
+#'       origin = NULL,
+#'       path_to_dsc_par = NULL,
+#'       qValue = NULL,
+#'       tube.sample.id.mm = 2.9,
+#'       fill.sample.h.mm = 23
+#'   )
+#' #
+#' ## add new column with verdazyl
+#' ## radical concentration
+#' verdazyl.decay.df <-
+#'   verdazyl.decay.df %>%
+#'   dplyr::mutate(c_M = quantification$cM)
+#' #
+#' ## display concentration vs time
+#' graphics::plot(
+#'   verdazyl.decay.df$time_s,
+#'   verdazyl.decay.df$c_M,
+#'   xlab = bquote(italic(Time)~~"("~s~")"),
+#'   ylab = bquote(italic(Concentration)~~~"("~M~")"),
+#'   col = "darkcyan",
+#'   pch = 16,
+#'   cex = 1.2
+#' )
+#' graphics::grid(col = "gray", lty = 2)
+#' #
+#' ## sample volume (in cm^3)
+#' quantification$Vcm3
+#' #
+#' ## total number of radical species
+#' quantification$N.per.cm3 * quantification$Vcm3
 #'
 #'
 #' @export
@@ -182,17 +225,24 @@ quantify_EPR_Abs <- function(integ.sigmoid.max,
                              fn.B1.Bm.fit.y = c(1.00179,-3.07086e-3,-2.65409e-2,
                                               2.97603e-4,2.23277e-4,-4.53833e-06,
                                               -4.1451e-07,1.89417e-08,-1.48241e-09),
-                             fn.B1.Bm.fit.y.max = 0.28,
                              Norm.const = NULL,
                              Temp.K = NULL,
                              S = 0.5) {
   #
   ## 'Temporary' processing variables
   . <- NULL
+  fn.B1.Bm.fit.y.max <- NULL
   ## Physical Constants:
   Planck.const <- constants::syms$h
   Boltzmann.const <- constants::syms$k
   Avogadro.No <- constants::syms$na
+  #
+  ## message in order to be aware of the `Norm.const` (normalization constant)
+  if (is.null(Norm.const)) {
+    message(" Please, be aware of the normalization constant, which is likely\n
+            provided by the EPR instrument. If you need a specific normalization,\n
+            define it using the `Norm.const` argument ! ")
+  }
   #
   ## Definition for `qValue` and `Norm.const`
   qValue <- if (is.null(qValue)) 1 else qValue
@@ -201,24 +251,25 @@ quantify_EPR_Abs <- function(integ.sigmoid.max,
   ## Additional instrumental parameters
   ## Extracting instrumental parameter values from `.DSC`/`.dsc` or `.par` files
   ## or from named numeric vector above
-  if (is.null(path_to_dsc_par)){
+  if (is.null(path_to_dsc_par) & is.null(origin)){
     if (is.null(instrum.params)){
-      stop(" Please, define `instrum.params` like modulation amplitude, MW freq.,... ! ")
+      stop(" Please, define `instrum.params` like modulation amplitude, MW freq.,Temperature,... ! ")
     } else {
       Bm.mT <- unname(instrum.params["BmmT"])
       P.mW <- unname(instrum.params["PmW"])
       Temper.K <- unname(instrum.params["TK"])
       nu.GHz <- unname(instrum.params["mwGHz"])
     }
-  } else{
+  } else {
     if (!is.null(instrum.params)){
       stop(" Parameters are extracted from file, please define `instrum.params = NULL` ! ")
-    } else{
+    } else {
       if (is.null(origin)){
         stop(" Please provide `origin` of the `.DSC`/`.dsc` or `.par` file ! ")
-      } else{
+      } else {
         ## reading the table and extracting values form table
-        instrum.params.list <- readEPR_params_slct_quant(path_to_dsc_par,origin = origin)
+        instrum.params.list <-
+          readEPR_params_slct_quant(path_to_dsc_par,origin = origin)
         Bm.mT <- instrum.params.list$BmmT
         P.mW <- instrum.params.list$PmW
         Temper.K <- instrum.params.list$TK
@@ -228,14 +279,19 @@ quantify_EPR_Abs <- function(integ.sigmoid.max,
   }
   ## Two step conditions for the definition of temperature !
   ## 1st check against `Temp.K`
-  Temper.K <- if (is.null(Temper.K) || is.na(Temper.K)) Temp.K else Temper.K
-  ## 2nd check if `Temper.K` was NULL
-  Temper.K <- if (is.null(Temper.K) || is.na(Temper.K)) 298 else Temper.K
+  Temper.K <-
+    if (is.null(Temper.K) || is.na(Temper.K) || length(Temper.K) == 0) Temp.K else Temper.K
+  ## 2nd check if `Temper.K` was NULL or ...
+  Temper.K <-
+    if (is.null(Temper.K) || is.na(Temper.K) || length(Temper.K) == 0) 298 else Temper.K
   #
   ## Boltzmann factor:
-  n.B <- (Planck.const * nu.GHz * 1e+9) / (2 * Boltzmann.const * Temper.K)
+  n.B <-
+    (Planck.const * nu.GHz * 1e+9) /
+      (2 * Boltzmann.const * Temper.K)
   ## `Third` quantification factor in definition:
-  third.quant.factor <- sqrt(P.mW * 1e-3) * Bm.mT * 1e-3 * qValue * n.B * S * (S + 1)
+  third.quant.factor <-
+    sqrt(P.mW * 1e-3) * Bm.mT * 1e-3 * qValue * n.B * S * (S + 1)
   #
   ## polynomial fitting function to integrate (in case if no theoretical description
   ## is considered) <==> `fn.B1.Bm.fit.y` != "theoretical"
@@ -245,9 +301,19 @@ quantify_EPR_Abs <- function(integ.sigmoid.max,
   ## `y` corresponds to distance from cavity center in mm,
   ##
   ## see also https://doi.org/10.1016/0022-2364(77)90133-0 +
-  ## https://doi.org/10.1103/PhysRev.91.1071
+  ## https://doi.org/10.1103/PhysRev.91.1071 + "Bruker References"
+  #
+  ## sentence if polynomial function doesn't match the degree of <5,12>
+  poly.degree.cond.sentence <-
+    " The `fn.B1.Bm.fit.y` polynomial of degree between <5,12> \n
+         must be defined to fit the intensity distribution within the cavity !! "
+  #
+  ## own polynomial function
   if (length(fn.B1.Bm.fit.y) > 1){
     fn.fit.poly <- function(y,length){
+      #
+      fn.B1.Bm.fit.y.max <- 1
+      #
       if (length == 5){
         return(
           (fn.B1.Bm.fit.y.max) * (fn.B1.Bm.fit.y[1] +
@@ -361,66 +427,96 @@ quantify_EPR_Abs <- function(integ.sigmoid.max,
     }
     #
     ## and the final function for the integration
-    fn.fit.poly.q <- function(y){fn.fit.poly(y,length = length(fn.B1.Bm.fit.y))}
+    fn.fit.poly.q <-
+      function(y){fn.fit.poly(y,length = length(fn.B1.Bm.fit.y))}
   } else {
-    stop(" The `fn.B1.Bm.fit.y` polynomial of degree between <5,12> \n
-         must be defined to fit the intensity distribution within the cavity !! ")
+    stop(poly.degree.cond.sentence)
+  }
+  #
+  ## function to calculate sample volume
+  sample_volume_cm3 <- function(
+    tube.id = tube.sample.id.mm,
+    tube.fill.h.mm = fill.sample.h.mm
+    ) {
+    Vol <- (tube.fill.h.mm * 0.1) * pi * ((tube.id / 2) * 0.1)^2
+    #
+    return(Vol)
   }
   #
   if (fill.sample.h.mm < eff.cavity.h.mm){
     #
     ## tube volume in m^3
-    tube.volume.m3 <- (fill.sample.h.mm * 1e-3) * pi * ((tube.sample.id.mm / 2) * 1e-3)^2
+    tube.volume.m3 <- sample_volume_cm3() * 1e-6
     #
     ## The theoretical distribution will be implemented later
     #
-    if (length(fn.B1.Bm.fit.y) > 1){
+    if (length(fn.B1.Bm.fit.y) > 4 & length(fn.B1.Bm.fit.y) < 13){
       #
       ## Integration of the polynomial function,
       ## resolution for the integration
       integral.poly.resolv = fill.sample.h.mm * 5 ## resolution 0.2 mm
-      integral.poly.list <- stats::integrate(fn.fit.poly.q,
-                                             lower =  -(fill.sample.h.mm / 2),
-                                             upper = (fill.sample.h.mm / 2),
-                                             subdivisions = integral.poly.resolv)
+      integral.poly.list <-
+        stats::integrate(
+          fn.fit.poly.q,
+          lower =  - (fill.sample.h.mm / 2),
+          upper = (fill.sample.h.mm / 2),
+          subdivisions = integral.poly.resolv
+        )
+      #
+      ## because the integration result is list
+      ## & the integral corresponds to `[[1]]` `value`
+      integral.poly <- integral.poly.list[[1]]
+      #
+      ## Own quantification:
+      ## Number of species:
+      No.paramag.spc <-
+        (integ.sigmoid.max * fill.sample.h.mm * 1e-2) /  # dm for concentration
+        (
+          (point.sample.factor / integral.poly) *
+            Norm.const * third.quant.factor
+        )
+      #
     } else {
-      stop(" The `fn.B1.Bm.fit.y` polynomial of degree between <5,12> \n
-         must be defined to fit the intensity distribution within the cavity !! ")
+      stop(poly.degree.cond.sentence)
     }
     #
   }
   if (fill.sample.h.mm >= eff.cavity.h.mm){
     #
     ## tube volume in m^3
-    tube.volume.m3 <- (eff.cavity.h.mm * 1e-3) * pi * ((tube.sample.id.mm / 2) * 1e-3)^2
+    tube.volume.m3 <-
+      sample_volume_cm3(tube.fill.h.mm = eff.cavity.h.mm) * 1e-6
     #
-    # if (length(fn.B1.Bm.fit.y) == 1){
-    #   stop(" Theoretical description/fit of `f(B1,Bm)` function for condition\n
-    #        `fill.sample.h.mm` > `eff.cavity.h.mm` is not available. Please,\n
-    #        use polynomial fit instead ! ")
-    # }
-    if (length(fn.B1.Bm.fit.y) > 1){
+    if (length(length(fn.B1.Bm.fit.y) > 4 & length(fn.B1.Bm.fit.y) < 13)) {
       #
       ## Integration of the polynomial function,
       ## resolution for the integration
       integral.poly.resolv = eff.cavity.h.mm * 5 ## resolution 0.2 mm
-      integral.poly.list <- stats::integrate(fn.fit.poly.q,
-                                             lower =  - (eff.cavity.h.mm / 2),
-                                             upper = (eff.cavity.h.mm / 2),
-                                             subdivisions = integral.poly.resolv)
+      integral.poly.list <-
+        stats::integrate(
+          fn.fit.poly.q,
+          lower =  - (eff.cavity.h.mm / 2),
+          upper = (eff.cavity.h.mm / 2),
+          subdivisions = integral.poly.resolv
+        )
+      #
+      ## because the integration result is list
+      ## & the integral corresponds to `[[1]]` `value`
+      integral.poly <- integral.poly.list[[1]]
+      #
+      ## Own quantification:
+      ## Number of species:
+      No.paramag.spc <-
+        (integ.sigmoid.max * eff.cavity.h.mm * 1e-2) /  # dm for concentration
+        (
+          (point.sample.factor / integral.poly) *
+            Norm.const * third.quant.factor
+        )
+      #
     } else {
-      stop(" The `fn.B1.Bm.fit.y` polynomial of degree between <5,12> \n
-         must be defined to fit the intensity distribution within the cavity !! ")
+      stop(poly.degree.cond.sentence)
     }
   }
-  #
-  ## because the integration result is list & the integral corresponds to `[[1]]` `value`
-  integral.poly <- integral.poly.list[[1]] ## corresponds to `point.sample.c.factor` units
-  #
-  ## Own quantification:
-  ## Number of species:
-  No.paramag.spc <- integ.sigmoid.max / ((point.sample.factor / integral.poly) *
-                                           Norm.const * third.quant.factor)
   #
   ## `point.sample.factor` and `integral.poly` must possess the same units
   #
@@ -430,13 +526,16 @@ quantify_EPR_Abs <- function(integ.sigmoid.max,
   ## Number of species in cm^3:
   No.paramag.V.spc <- No.paramag.spc / (tube.volume.m3 * 1e+6)
   ## Number of species => concentration mol*dm^{-3}
-  No.paramag.c.spc <- (No.paramag.spc / Avogadro.No) / (tube.volume.m3 * 1e+3)
+  No.paramag.c.spc <-
+    (No.paramag.spc / Avogadro.No) / (tube.volume.m3 * 1e+3)
   #
   ## RESULT:
   No_paramagSpecies <- list(
-    N.cm = No.paramag.cm.spc,
-    N.cm3 = No.paramag.V.spc,
-    c.M = No.paramag.c.spc
+    N.per.cm = No.paramag.cm.spc,
+    N.per.cm3 = No.paramag.V.spc,
+    cM = No.paramag.c.spc,
+    Vcm3 = tube.volume.m3 * 1e+6,
+    TK = Temper.K
   )
   #
   return(No_paramagSpecies)

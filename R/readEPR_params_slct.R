@@ -519,7 +519,7 @@ readEPR_params_slct_quant <- function(path_to_dsc_par,
   named.params.list <- list(
     BmmT = Bm.mT,
     PmW = P.mW,
-    TK = Temp.K,
+    TK = if (is.na(Temp.K) || is.null(Temp.K) || length(Temp.K) == 0) NULL else Temp.K,
     mwGHz = nu.GHz
   )
   #
