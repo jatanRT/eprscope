@@ -958,7 +958,7 @@ eval_kinR_ODE_model <- function(model.react = "(r=1)R --> [k1] B", ## e.g. r = 1
     ## conditions for `fit.weights`
     if (any(fit.weights <= 0)) {
       stop(" All `fit.weights` elements must be non-zero and positive !
-           Check your weights for any values <= 0 .")
+           Check your weights for any values <= 0 ! ")
     }
     if (length(fit.weights) != nrow(data.qt.expr)) {
       stop(" The length of `fit.weights` does not match\n

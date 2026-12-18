@@ -553,15 +553,15 @@ eval_sim_EPR_isoFit <- function(data.spectr.expr,
   if (!is.null(optim.params.lower) & !is.null(optim.params.upper)) {
     if (!is.null(optim.params.fix.id) &
         any((optim.params.upper - optim.params.lower) == 0)) {
-      stop(" All three `optim.params.fix.id/lower/upper` cannot be simultaneously defined !!\n
+      stop(" All three `optim.params.fix.id/lower/upper` cannot be simultaneously defined !\n
          In order to fix one or more simulation parameters during the optimization/fit,\n
-         either use `optim.params.fix.id` or both `optim.params.lower/upper` !! ")
+         either use `optim.params.fix.id` or both `optim.params.lower/upper` ! ")
     }
     if ((length(optim.params.init) != length(optim.params.lower)) ||
         (length(optim.params.upper) != length(optim.params.init)) ||
         (length(optim.params.upper) != length(optim.params.lower))) {
       stop("The lengths of `optim.params.init`, `optim.params.lower`,\n
-           and `optim.params.upper` are not all equal.\n
+           and `optim.params.upper` are not equal.\n
            Check the length of all three vectors ! ")
     }
   }
@@ -1060,7 +1060,7 @@ eval_sim_EPR_isoFit <- function(data.spectr.expr,
   ## conditions for `fit.weights`
   if (any(fit.weights <= 0)) {
     stop(" All `fit.weights` elements must be non-zero and positive !
-           Check your weights for any values <= 0 .")
+           Check your weights for any values <= 0 ! ")
   }
   if (length(fit.weights) != nrow(data.spectr.expr)) {
     stop(" The length of `fit.weights` does not match\n
@@ -1737,7 +1737,7 @@ eval_sim_EPR_isoFit <- function(data.spectr.expr,
     ## all additional possesses the same length
     if (length(names.best.fit.pars) != length(unlist(best.fit.params[[1]]))) {
       warning("The length of the `best.fit.params` vector\n
-              does not match to that of its corresponding names.\n
+              does not match their corresponding names length.\n
               The length must be ",length(optim.params.init)," !")
     }
     #

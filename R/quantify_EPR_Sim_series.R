@@ -395,15 +395,15 @@ quantify_EPR_Sim_series <- function(data.spectra.series,
   ## count the number of radicals
   if (length(data.specs.orig.sim) > 3 &
       length(data.specs.orig.sim) <= 10) {
-        message(" Number of EPR simulation components is higher than 3 !!\n
+        message(" Number of EPR simulation components is higher than 3 !\n
                 Please, be aware of such a high number of corresponding radicals,\n
                 which must conform to chemical reality. Is the presence of all those\n
                 components/radicals supported by any additional structural evidence ?\n
-                Do you have evidences by e.g. MS, NMR, IR, elemental analysis, ... ? ")
+                Do you have evidence by e.g. MS, NMR, IR, elemental analysis, ... ? ")
   }
   if (length(data.specs.orig.sim) > 10) {
-    stop(" Number of EPR simulation components is higher than 10 !!\n
-         This function is not defined for such a high number of components/radicals !!\n")
+    stop(" Number of EPR simulation components is higher than 10 !\n
+         This function is not defined for such a high number of components/radicals !\n")
   }
   #
   ## checking number of points for experimental and simulated spectra

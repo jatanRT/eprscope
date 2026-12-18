@@ -207,11 +207,11 @@ eval_sim_EPR_iso_combo <- function(instrum.params =
   weighted_Sim_areas <- NULL
   #
   if (length(radicals.system) > 3) {
-    message(" Number of EPR simulation components is higher than 3 !!\n
+    message(" Number of EPR simulation components is higher than 3 ! \n
                 Please, be aware of such a high number of corresponding radicals,\n
                 which must conform to chemical reality. Is the presence of all those\n
                 components/radicals supported by any additional structural evidence ?\n
-                Do you have evidences by e.g. MS, NMR, IR, elemental analysis, ... ? ")
+                Do you have evidence by e.g. MS, NMR, IR, elemental analysis, ... ? ")
   }
   #
   ## each radical possesses the following list structure

@@ -227,7 +227,7 @@ eval_CCC_forFit <- function(x.vec,y.vec,check.baplot = FALSE) {
   #
   ## check the length of `x.vec` or `y.vec`
   if (length(x.vec) <= 4 || length(y.vec) <= 4) {
-    stop(" Length of `x.vec` or `y.vec` is less than or equal to 4.\n
+    stop(" The length of `x.vec` or `y.vec` is less than or equal to 4.\n
          It does not make sense to calculate concordance\n
          correlation coefficient (CCC) for such a small \n
          number of `x.vec`/`y.vec` pairs ! ")

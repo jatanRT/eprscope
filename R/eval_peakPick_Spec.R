@@ -269,7 +269,7 @@ eval_peakPick_Spec <- function(data.spectr,
       } else if (grepl("n|N|negative|Negative",only.peak.pn)) {
         stop(' For the integrated/absorption line form only positive values\n
              are taken. Please, put `only.peak.pn = NULL`\n
-             or `only.peak.pn = "p"` !! ')
+             or `only.peak.pn = "p"` ! ')
       }
     }
   }

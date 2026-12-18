@@ -689,7 +689,7 @@ plot_eval_RA_forFit <- function(data.fit, ## data frame with at least predicted 
     ## is that the `MASS::rlm()` is more robust against outliers ('havier tails'),
     ## this is also the reason why it is implemented in the `{car}`
     ## package `qqPlot()` function
-    fitlm <- rlm(resids.sorted ~ theor.quantiles,maxit = 50)
+    fitlm <- rlm(resids.sorted ~ theor.quantiles,maxit = 75)
     intercpt <- stats::coef(fitlm)[1]
     slop <- stats::coef(fitlm)[2]
     #

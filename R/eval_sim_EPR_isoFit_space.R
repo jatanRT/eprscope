@@ -265,21 +265,21 @@ eval_sim_EPR_isoFit_space <- function(data.spectr.expr,
       is.null(optim.params.init.dvary)) {
     message(" Both `dvary` arguments have `NULL` assignment !!\n
             The fitting procedure will be just repeated for the initial\n
-            set of parameters `N.points.space`-times !! ")
+            set of parameters `N.points.space`-times. ")
   }
   #
   ## checking the number `Nmax.evals`
   if (Nmax.evals > 1024) {
     warning(" The max. number of least square function evaluations\n
             for each point in the  `N.points.space` > 1024, \n
-           be aware of longer computational time. ")
+           be aware of longer computational time ! ")
   }
   #
   ## Checking the high number of space points
   if (N.points.space > 64) {
     warning(
       "The number of points in the initial parameter hyperspace\n
-      is higher than 64, be aware of longer computational time."
+      is higher than 64, be aware of longer computational time ! "
     )
   }
   #
@@ -429,7 +429,7 @@ eval_sim_EPR_isoFit_space <- function(data.spectr.expr,
   if (exists("optim.params.lower") || exists("optim.params.upper")) {
     stop(" The `optim.params.lower/upper` arguments cannot be used\n
          with this function. Instead, default parameter boundaries\n
-         are applied (see also `eval_sim_EPR_isoFit` documentation) !!")
+         are applied (see also `eval_sim_EPR_isoFit` documentation) !")
   }
   #
   ## CENTRAL FITTING FUNCTION (Working with ellipsis)
@@ -631,7 +631,7 @@ eval_sim_EPR_isoFit_space <- function(data.spectr.expr,
           ani.height = 640
         )
       } else {
-        stop(" To create the `.gif` animation, package `{animation}` is required ! ")
+        stop(" To create the `.gif` animation, the `{animation}` package is required ! ")
       }
     } else {
       animation::saveGIF({

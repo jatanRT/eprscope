@@ -109,7 +109,7 @@ test_that("g-Value of the experimental aminoxyl (derivative) EPR spectrum proper
     ) %>% round(digits = 4)
   #
   ## comparison of the experimental `g`s ->
-  ## slightly higher tolerance
+  ## slightly higher tolerance than before
   expect_equal(g.eval,g.expr.check,tolerance = 1e-4)
   #
 })

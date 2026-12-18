@@ -54,7 +54,7 @@
 #'   load_data_example(file =
 #'     "Triarylamine_radCat_decay_series.DTA")
 #' #
-#' ## loading the kinetics:
+#' ## loading the kinetics
 #' triarylam.decay.series.data <-
 #'   readEPR_Exp_Specs_kin(
 #'     path_to_file = triarylam.decay.series.dta.path
@@ -152,7 +152,7 @@ readEPR_Exp_Specs_kin <- function(path_to_file,
   if (origin.cond.all(origin = origin) == 1) {
     stop(" For the recorded series of EPR spectra on `Magnettech`\n
              please use the `readEPR_Exp_Specs_multif` function, instead.\n
-             Spectra are saved/stored individually on such machine !! ")
+             Spectra are saved/stored individually on such machine ! ")
   }
   #
   if (origin.cond.all(origin = origin) == 2) {
@@ -169,7 +169,7 @@ readEPR_Exp_Specs_kin <- function(path_to_file,
     ## it requires the combination with `path_to_dsc_par` check !!
     if (!file.exists(path.to.dsc) & is.null(path_to_dsc_par)) {
       stop(" Please provide the file path for the `.DSC`/`.dsc` file,\n
-             refer to definition of the `path_to_dsc_par` argument !! ")
+             refer to definition of the `path_to_dsc_par` argument ! ")
     } else {
       path_to_dsc_par <-
         if (is.null(path_to_dsc_par)) path.to.dsc else path_to_dsc_par
@@ -188,7 +188,7 @@ readEPR_Exp_Specs_kin <- function(path_to_file,
       qValue.obtain <- if (is.null(qValue)) 1 else qValue
       warning("Sensitivity factor or Q-Value WAS NOT FOUND in the `.DSC`/`.dsc`\n
               file !! It is automatically switched to `1`, unless you define\n
-              the `qValue` argument !! ")
+              the `qValue` argument ! ")
     }
   }
   #  ------------------------ WINEPR --------------------------
@@ -214,9 +214,9 @@ readEPR_Exp_Specs_kin <- function(path_to_file,
     #
     ## Qvalue definition
     if (is.null(qValue) || is.na(qValue)) {
-      warning("Sensitivity factor or Q-Value WAS NOT DEFINED !!\n
+      warning("Sensitivity factor or Q-Value WAS NOT DEFINED !\n
               It is automatically switched to `1`, unless you define\n
-              the `qValue` argument !! ")
+              the `qValue` argument ! ")
     }
     qValue.obtain <- if (is.null(qValue)) 1 else qValue
   }
@@ -279,7 +279,7 @@ readEPR_Exp_Specs_kin <- function(path_to_file,
     if (var2nd.series.id != 3 || is.null(var2nd.series.id)) 3 else var2nd.series.id,
     stop(" For the recorded EPR spectral series on `Magnettech`\n
              please use the `readEPR_Exp_Specs_multif` function, instead.\n
-             Spectra are saved/stored individually on such machine !! "),
+             Spectra are saved/stored individually on such machine ! "),
     if (var2nd.series.id != 2 || is.null(var2nd.series.id)) 2 else var2nd.series.id
   )
   #

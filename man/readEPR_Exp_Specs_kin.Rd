@@ -113,7 +113,7 @@ triarylam.decay.series.dta.path <-
   load_data_example(file =
     "Triarylamine_radCat_decay_series.DTA")
 #
-## loading the kinetics:
+## loading the kinetics
 triarylam.decay.series.data <-
   readEPR_Exp_Specs_kin(
     path_to_file = triarylam.decay.series.dta.path

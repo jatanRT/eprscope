@@ -621,7 +621,7 @@ readEPR_Exp_Specs <- function(path_to_file,
       #
       ## check the existence of this previous file in the working dir,
       ## it requires the combination with `path_to_dsc_par` check !!
-      if (!file.exists(path.to.dsc) & is.null(path_to_dsc_par)) {
+      if (is.null(path_to_dsc_par) & !file.exists(path.to.dsc)) {
         stop(" Please provide the file path for the `.DSC`/`.dsc` file,\n
              refer to definition of the `path_to_dsc_par` argument !! ")
       } else {
@@ -670,7 +670,7 @@ readEPR_Exp_Specs <- function(path_to_file,
         #
         ## check the existence of this previous file in the working dir,
         ## it requires the combination with `path_to_ygf` check !!
-        if (!file.exists(path.to.ygf) & is.null(path_to_ygf)) {
+        if (is.null(path_to_ygf) & !file.exists(path.to.ygf)) {
           #
           ## we need additional info
           spectr.Yparams <- readEPR_param_slct(
@@ -803,7 +803,7 @@ readEPR_Exp_Specs <- function(path_to_file,
       #
       ## check the existence of this previous file in the working dir,
       ## it requires the combination with `path_to_dsc_par` check !!
-      if (!file.exists(path.to.par) & is.null(path_to_dsc_par)) {
+      if (is.null(path_to_dsc_par) & !file.exists(path.to.par)) {
         stop(" Please provide the file path for the `.par` file,\n
              refer to definition of the `path_to_dsc_par` argument !! ")
       } else {
@@ -877,7 +877,7 @@ readEPR_Exp_Specs <- function(path_to_file,
         ## redefinition of `.id`s corresp. to `col.names`
         x.id <- if (x.id != 1) 1 else x.id
         Intensity.id <- if (Intensity.id != 3) 3 else Intensity.id
-        var2nd.series.id <- if (var2nd.series.id != 2 || is.null(var2nd.series.id)) 2 else var2nd.series.id
+        var2nd.series.id <- if (is.null(var2nd.series.id) || var2nd.series.id != 2) 2 else var2nd.series.id
         #
         ##  Y-unit is unitless because the data
         ## corresp. to the slices/spectra -> `unit.y = ""`
@@ -969,7 +969,7 @@ readEPR_Exp_Specs <- function(path_to_file,
           skip <- if (skip != 4) 4 else skip
           x.id <- if (x.id != 1) 1 else x.id
           Intensity.id <- if (Intensity.id != 3) 3 else Intensity.id
-          var2nd.series.id <- if (var2nd.series.id != 2 || is.null(var2nd.series.id)) 2 else var2nd.series.id
+          var2nd.series.id <- if (is.null(var2nd.series.id) || var2nd.series.id != 2) 2 else var2nd.series.id
           #
           ## following defined by `...`
           #
@@ -1103,8 +1103,8 @@ readEPR_Exp_Specs <- function(path_to_file,
     ## ============ SPECTRA/DATA READING AND NORMALIZING THE INTENSITY ===============
     #
     ## condition for special case `winepr` and `time.series`
-    if (any(grepl(paste(winepr.string,collapse = "|"),origin)) &
-        !is.null(var2nd.series.id)) {
+    if (!is.null(var2nd.series.id) &
+        any(grepl(paste(winepr.string,collapse = "|"),origin))) {
       spectrum.data.origin <-
         data.table::fread(file = path_to_file,
                           sep = sep,

@@ -262,7 +262,7 @@ readEPR_Exp_Specs_multif <- function(name.pattern,
   if (any(grepl(".*\\.DTA$",files.specs))) {
     if (origin.cond.all(origin = origin) == 0) {
       stop(" Reading of the `.DTA` file requires\n
-           origin = 'xenon' or origin = 'magnettech' !! ")
+           origin = 'xenon' or origin = 'magnettech' ! ")
     }
   }
   #
@@ -287,8 +287,8 @@ readEPR_Exp_Specs_multif <- function(name.pattern,
       ## check the values of the previous vector
       if (any(is.null(qValues.from.files)) || any(is.na(qValues.from.files))) {
         stop(" One or more Q-Values in the parameter `.dsc`/`.DSC` file(s)\n
-             is(are) missing !! Intensities cannot be normalized !!\n
-             Please, specify the `qValues` vector/argument accordingly !! ")
+             is(are) missing ! Intensities cannot be normalized !\n
+             Please, specify the `qValues` vector/argument accordingly ! ")
       } else {
         qValues.from.files <- qValues.from.files
       }
