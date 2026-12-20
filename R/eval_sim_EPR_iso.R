@@ -657,9 +657,9 @@ eval_sim_EPR_iso <- function(g.iso = 2.00232,
   }
   near_g_iso_df <- B.g.sim.df[near_g_iso,] ## data.frame with the corresponding index
   ## and finally
-  g_iso <- near_g_iso_df %>% dplyr::pull(.data$g)
+  g_iso <- near_g_iso_df[["g"]]
   ## corresponding actual `B_iso`
-  B_iso <- near_g_iso_df %>% dplyr::pull(.data$B_T)
+  B_iso <- near_g_iso_df[["B_T"]]
   #
   ## ====================== DERIVATIVE/INTEGRATED LINE FORMS =========================
   #

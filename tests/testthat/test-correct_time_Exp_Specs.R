@@ -71,7 +71,7 @@ test_that("Instrumental (Xenon) parameters do match. ", {
   #
 })
 #
-test_that("Original time vectors from `.DTA` and `.YGF` do match. ",{
+test_that("Original time vectors from data frame and `.YGF` do match. ",{
   #
   time.from.dta <-
     triarylam.decay.series.orig.df %>%

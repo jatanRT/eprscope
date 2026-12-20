@@ -154,10 +154,10 @@
 #'   \href{https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens}{Github}
 #'   or \href{https://docs.gitlab.com/user/profile/personal_access_tokens/}{Gitlab} documentation.
 #'   }
-#'   The strength of the local git - remote Github repositories synchronization lies
+#'   The strength of the local git - remote Github/Gitlab repositories synchronization lies
 #'   in the
 #'   \href{https://docs.github.com/en/repositories/archiving-a-github-repository/referencing-and-citing-content}{seamless connection/integration}
-#'   of your \code{Zenodo} and \code{Github} accounts in order to archive and point to the entire data
+#'   of your \code{Zenodo} and \code{Github}/\code{Gitlab} accounts in order to archive and point to the entire data
 #'   (\code{DOI} is automatically created) for a publication. The users may refer
 #'   to the \href{https://github.com/jatanRT/EPR_Photo_BODIPY_TEMPO_new2025}{Github repository} example
 #'   in order to demonstrate such Github-Zenodo connection.

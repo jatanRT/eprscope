@@ -4,9 +4,9 @@
 
 ### Bug Fixes/Critical Updates
 
-* in `present_EPR_Sim_Spec` added option to use the same data frame/table object 
+* in the `present_EPR_Sim_Spec` added option to use the same data frame/table object 
   for both experimental as well as simulated EPR spectrum, if they are specified 
-  by different columns/variables (within the same data frame),and therefore 
+  by different columns/variables (within the same data frame), before 
   it threw an error, while the same object used for the `data.spectr.expr`
   and `data.spectr.sim` arguments
   
@@ -14,8 +14,8 @@
   Examples + vignettes) + code cleaning + tests updated 
   (`eval_nu_ENDOR` + `quantify_EPR_Abs`)
   
-* fixed bug in `quantify_EPR_Abs` function where the temperature input argument 
-  (either in `instrum.params` or by `Temp.K`) was not correctly specified + it also 
+* fixed bug in the `quantify_EPR_Abs` function where the temperature input argument 
+  (either in the `instrum.params` or by the `Temp.K`) was not correctly specified + it also 
   required to fix the `readEPR_params_slct_quant` function, accordingly + several
   other small fixes/updates and code cleaning in the `quantify_EPR_Abs` + tests
   added

@@ -134,12 +134,13 @@ There are two approaches how to quantify the number of paramagnetic species/radi
   Almost all summarized quantities are instrument-dependent. Most of them correspond to the essential
   parameters for the experiment and can be easily acquired from the \code{.DSC}/\code{.dsc}/\code{.par} file(s).
   The Boltzmann factor describes the population of spin states
-  by \eqn{\exp{(\Delta \varepsilon)\,/\,(k_{\text{B}}\,T)}}, where \eqn{\Delta \varepsilon} denotes
+  by \eqn{\exp{(- \Delta \varepsilon\,/\,k_{\text{B}}\,T)}}, where \eqn{\Delta \varepsilon} denotes
   the energy difference between the basic spin states, \eqn{k_{\text{B}}} is the Boltzmann constant
   (available from \code{\link[constants]{syms}}) and the \eqn{T} represents the temperature in \eqn{\text{K}}.
-  For temperatures \eqn{\geq 4\,\text{K}} and continuous wave experiments where
-  the \eqn{\Delta \varepsilon = h\,\nu_{\text{MW}}^{}} is constant, this factor may be very well estimated
-  by the following formula:
+  Since the population difference is very small, the difference that is measured by EPR at temperatures
+  \eqn{\geq 4\,\text{K}} and for continuous wave X-band experiments where
+  the \eqn{\Delta \varepsilon = h\,\nu_{\text{MW}}^{}} is constant, the \eqn{n_{\text{B}}} can be very
+  well estimated by the following formula:
   \deqn{n_{\text{B}} = h\,\nu_{\text{MW}}^{}\,/\,(2\,k_{\text{B}}\,T)}
   The term \eqn{(G_{\text{R}}\,t_{\text{C}}\,N_{\text{Scans}})} actually corresponds to normalization constant
   which is available from \code{\link{quantify_EPR_Norm_const}}.
