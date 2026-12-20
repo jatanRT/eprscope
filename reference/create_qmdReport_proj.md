@@ -276,12 +276,12 @@ following commands step-by-step:
     [Gitlab](https://docs.gitlab.com/user/profile/personal_access_tokens/)
     documentation.
 
-The strength of the local git - remote Github repositories
+The strength of the local git - remote Github/Gitlab repositories
 synchronization lies in the [seamless
 connection/integration](https://docs.github.com/en/repositories/archiving-a-github-repository/referencing-and-citing-content)
-of your `Zenodo` and `Github` accounts in order to archive and point to
-the entire data (`DOI` is automatically created) for a publication. The
-users may refer to the [Github
+of your `Zenodo` and `Github`/`Gitlab` accounts in order to archive and
+point to the entire data (`DOI` is automatically created) for a
+publication. The users may refer to the [Github
 repository](https://github.com/jatanRT/EPR_Photo_BODIPY_TEMPO_new2025)
 example in order to demonstrate such Github-Zenodo connection.
 

@@ -840,7 +840,7 @@ sim.tmpd.iso <-
   )
 })
 #>    user  system elapsed 
-#>   0.093   0.011   0.104
+#>   0.060   0.007   0.067
 #
 # output is either interactive spectrum plot
 # or list of plot and the simulated 

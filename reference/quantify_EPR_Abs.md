@@ -191,15 +191,17 @@ denote whether it is an instrumental or sample dependent parameter):
 Almost all summarized quantities are instrument-dependent. Most of them
 correspond to the essential parameters for the experiment and can be
 easily acquired from the `.DSC`/`.dsc`/`.par` file(s). The Boltzmann
-factor describes the population of spin states by \\\exp{(\Delta
-\varepsilon)\\/\\(k\_{\text{B}}\\T)}\\, where \\\Delta \varepsilon\\
+factor describes the population of spin states by \\\exp{(- \Delta
+\varepsilon\\/\\k\_{\text{B}}\\T)}\\, where \\\Delta \varepsilon\\
 denotes the energy difference between the basic spin states,
 \\k\_{\text{B}}\\ is the Boltzmann constant (available from
 [`syms`](https://rdrr.io/pkg/constants/man/syms.html)) and the \\T\\
-represents the temperature in \\\text{K}\\. For temperatures \\\geq
-4\\\text{K}\\ and continuous wave experiments where the \\\Delta
-\varepsilon = h\\\nu\_{\text{MW}}^{}\\ is constant, this factor may be
-very well estimated by the following formula: \$\$n\_{\text{B}} =
+represents the temperature in \\\text{K}\\. Since the population
+difference is very small, the difference that is measured by EPR at
+temperatures \\\geq 4\\\text{K}\\ and for continuous wave X-band
+experiments where the \\\Delta \varepsilon = h\\\nu\_{\text{MW}}^{}\\ is
+constant, the \\n\_{\text{B}}\\ can be very well estimated by the
+following formula: \$\$n\_{\text{B}} =
 h\\\nu\_{\text{MW}}^{}\\/\\(2\\k\_{\text{B}}\\T)\$\$ The term
 \\(G\_{\text{R}}\\t\_{\text{C}}\\N\_{\text{Scans}})\\ actually
 corresponds to normalization constant which is available from
